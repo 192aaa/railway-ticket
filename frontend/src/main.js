@@ -19,6 +19,10 @@ import {
 import App from './App.vue'
 import router from './router'
 import './style.css'
+import './ios.css'
+
+const savedTheme = localStorage.getItem('railflow_theme')
+document.documentElement.setAttribute('data-theme', savedTheme === 'dark' ? 'dark' : 'light')
 
 const app = createApp(App)
 

@@ -24,6 +24,8 @@ frontend/.env.local
 # ---------- 本地浏览器工具产物与私人文件 ----------
 .playwright-cli/
 李韧鹏-Java后端实习简历.pdf
+resume-li-renpeng/
+preview/
 
 # 注意：docker/、deploy/、.mvn/wrapper/、.vscode/、README.md 均为构建与运行所需，
 # 必须纳入版本控制，不要再忽略这些路径。

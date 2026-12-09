@@ -20,9 +20,11 @@
                 <polyline points="15 18 9 12 15 6"></polyline>
               </svg>
             </button>
-            <h2 class="sidebar-title">💬 消息中心</h2>
+            <h2 class="sidebar-title">消息中心</h2>
             <div class="header-right">
-              <button class="new-msg-btn" title="发新消息" @click="showNewMsgModal = true">✏️</button>
+              <button class="new-msg-btn" title="发新消息" @click="showNewMsgModal = true">
+                <el-icon><Edit /></el-icon>
+              </button>
               <span v-if="unreadCount > 0" class="unread-total">
                 {{ unreadCount > 99 ? '99+' : unreadCount }}
               </span>
@@ -30,7 +32,7 @@
           </div>
 
           <div class="search-box">
-            <input v-model="searchKw" placeholder="🔍 搜索会话..." class="search-input" />
+            <input v-model="searchKw" placeholder="搜索会话..." class="search-input" />
           </div>
 
           <div class="filter-row">
@@ -84,7 +86,7 @@
             </div>
 
             <div v-if="conversations.length === 0" class="empty-state">
-              <div class="empty-icon">📭</div>
+              <div class="empty-icon"><el-icon><ChatDotRound /></el-icon></div>
               <p>暂无消息</p>
             </div>
           </div>
@@ -106,7 +108,7 @@
 
             <div ref="chatBodyRef" class="chat-body">
               <div v-if="chatHistory.length === 0" class="empty-chat">
-                <div class="empty-icon">💭</div>
+                <div class="empty-icon"><el-icon><ChatDotRound /></el-icon></div>
                 <p>暂无聊天记录</p>
               </div>
 
@@ -118,7 +120,7 @@
               >
                 <template v-if="msg.type === 'SYSTEM'">
                   <div class="sys-bubble">
-                    <span class="sys-icon">🔔</span>
+                    <span class="sys-icon"><el-icon><Bell /></el-icon></span>
                     <span>{{ msg.content }}</span>
                   </div>
                 </template>
@@ -159,7 +161,7 @@
           </template>
 
           <div v-else class="no-chat-selected">
-            <div class="empty-icon">👈</div>
+            <div class="empty-icon"><el-icon><Position /></el-icon></div>
             <p>从左侧选择一个会话开始聊天</p>
           </div>
         </div>
@@ -168,13 +170,13 @@
       <div v-if="showNewMsgModal" class="modal-overlay" @click.self="showNewMsgModal = false">
         <div class="modal-box glass">
           <div class="modal-header">
-            <h3>✏️ 发起新对话</h3>
+            <h3>发起新对话</h3>
             <button class="modal-close" @click="showNewMsgModal = false">✕</button>
           </div>
           <div class="modal-body">
             <input
               v-model="searchUserKw"
-              placeholder="🔍 输入用户名或姓名..."
+              placeholder="输入用户名或姓名..."
               class="user-search-input"
               @input="debounceSearchUsers"
             />
@@ -192,7 +194,7 @@
                     </div>
                     <div v-if="u.phoneMasked" class="user-item-phone">{{ u.phoneMasked }}</div>
                   </div>
-                  <button class="start-chat-btn">💬 发消息</button>
+                  <button class="start-chat-btn">发消息</button>
                 </div>
                 <div v-if="!searchUserKw.trim()" class="search-tip">输入关键词开始搜索</div>
               </template>
@@ -206,6 +208,7 @@
 
 <script setup>
 import { ref, computed, onMounted, onUnmounted, nextTick, watch } from 'vue'
+import { Edit, ChatDotRound, Bell, Position } from '@element-plus/icons-vue'
 import request from '../utils/request'
 import { useUserStore } from '../stores/user'
 import AppNav from '../components/AppNav.vue'
@@ -228,15 +231,18 @@ const searchedUsers = ref([])
 const searchUserLoading = ref(false)
 const filterType = ref('all')
 
-const filterTabs = [
+const filterTabs = computed(() => [
   { label: '全部', value: 'all' },
   { label: '系统通知', value: 'system' },
   { label: '用户私信', value: 'user' },
   { label: `未读 ${unreadCount.value}`, value: 'unread' }
-]
+])
 
 let pollTimer = null
 let searchTimer = null
+// 仅当用户主动打开会话（或发送消息）时才把消息标为已读；
+// 页面加载时自动预览首个会话不改变未读状态。
+let autoMarkRead = false
 
 const filteredConvs = computed(() => {
   let list = conversations.value
@@ -299,19 +305,28 @@ async function loadUnreadCount() {
   } catch {}
 }
 
-async function openConv(conv) {
+async function showConv(conv, { markRead = false } = {}) {
   activeConv.value = conv
   activeConvId.value = conv.conversationId
+  autoMarkRead = markRead
   try {
     const data = await request.get('/message/history', { params: { userId2: conv.conversationId } })
     chatHistory.value = data || []
-    await request.post('/message/read', null, { params: { conversationUserId: conv.conversationId } })
-    await loadConversations()
-    await loadUnreadCount()
+    if (markRead) {
+      await request.post('/message/read', null, {
+        params: { conversationUserId: conv.conversationId }
+      })
+      await loadConversations()
+      await loadUnreadCount()
+    }
     nextTick(() => scrollToBottom())
   } catch (e) {
     console.error('加载聊天记录失败', e)
   }
+}
+
+function openConv(conv) {
+  return showConv(conv, { markRead: true })
 }
 
 async function sendMsg() {
@@ -368,6 +383,10 @@ function selectUser(u) {
 
 onMounted(async () => {
   await Promise.all([loadConversations(), loadUnreadCount()])
+  if (!activeConv.value && conversations.value.length) {
+    const first = conversations.value.find((c) => c.unreadCount > 0) || conversations.value[0]
+    await showConv(first)
+  }
   pollTimer = setInterval(async () => {
     await loadUnreadCount()
     if (activeConv.value) {
@@ -379,10 +398,12 @@ onMounted(async () => {
         const oldLen = chatHistory.value.length
         chatHistory.value = data || []
         if (newLen > oldLen) {
-          await request.post('/message/read', null, {
-            params: { conversationUserId: activeConv.value.conversationId }
-          })
-          await loadConversations()
+          if (autoMarkRead) {
+            await request.post('/message/read', null, {
+              params: { conversationUserId: activeConv.value.conversationId }
+            })
+            await loadConversations()
+          }
           nextTick(() => scrollToBottom())
         }
       } catch {}

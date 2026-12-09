@@ -5,7 +5,7 @@
     <section class="db-body">
       <div class="db-header glass-card">
         <div class="db-title">
-          <h1>📊 数据大屏</h1>
+          <h1>数据大屏</h1>
           <p>railflow · 实时运营数据概览</p>
         </div>
         <div class="db-time">
@@ -43,7 +43,9 @@
             class="stat-card glass-card"
             :style="{ '--accent': s.color }"
           >
-            <div class="sc-icon" :style="{ background: s.bg }">{{ s.icon }}</div>
+            <div class="sc-icon" :style="{ background: s.bg, color: s.color }">
+              <el-icon><component :is="s.icon" /></el-icon>
+            </div>
             <div class="sc-body">
               <div class="sc-value">{{ formatNum(s.value) }}</div>
               <div class="sc-label">{{ s.label }}</div>
@@ -57,7 +59,7 @@
         <div class="charts-row">
           <div class="chart-card glass-card">
             <div class="chart-head">
-              <h3>🔥 热门路线 Top10</h3>
+              <h3>热门路线 Top10</h3>
             </div>
             <div class="top-routes">
               <div v-if="topRoutes.length === 0" class="empty-hint">暂无购票数据</div>
@@ -80,10 +82,15 @@
 
           <div class="chart-card glass-card">
             <div class="chart-head">
-              <h3>📈 近 7 日购票趋势</h3>
+              <h3>近 7 日购票趋势</h3>
             </div>
             <div class="trend-chart">
-              <div v-for="(t, i) in trend" :key="i" class="trend-col">
+              <div
+                v-for="(t, i) in trend"
+                :key="i"
+                class="trend-col"
+                :title="`${t.date} · ${t.orders} 张 · ¥${t.revenue}`"
+              >
                 <div class="trend-bar" :style="{ height: (t.orders / maxTrend) * 100 + '%' }"></div>
                 <div class="trend-value">{{ t.orders }}</div>
                 <div class="trend-date">{{ t.date }}</div>
@@ -100,7 +107,7 @@
 
         <div class="status-card glass-card">
           <div class="chart-head">
-            <h3>📋 订单状态分布</h3>
+            <h3>订单状态分布</h3>
           </div>
           <div class="status-row">
             <div v-for="s in statusList" :key="s.key" class="status-item">
@@ -123,6 +130,7 @@
 
 <script setup>
 import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
+import { Tickets, Ticket, Wallet, Van, UserFilled } from '@element-plus/icons-vue'
 import AppNav from '../components/AppNav.vue'
 import request from '../utils/request'
 
@@ -165,35 +173,35 @@ const statsCards = computed(() => [
   {
     label: '总订单数',
     value: overview.value.totalOrders || 0,
-    icon: '📋',
+    icon: Tickets,
     color: '#3b82f6',
     bg: 'linear-gradient(135deg, rgba(59,130,246,0.3), rgba(59,130,246,0.1))'
   },
   {
     label: '今日购票',
     value: overview.value.todayOrders || 0,
-    icon: '🎫',
+    icon: Ticket,
     color: '#10b981',
     bg: 'linear-gradient(135deg, rgba(16,185,129,0.3), rgba(16,185,129,0.1))'
   },
   {
     label: '今日收入',
     value: overview.value.todayRevenue || 0,
-    icon: '💰',
+    icon: Wallet,
     color: '#f59e0b',
     bg: 'linear-gradient(135deg, rgba(245,158,11,0.3), rgba(245,158,11,0.1))'
   },
   {
     label: '列车总数',
     value: overview.value.totalTrains || 0,
-    icon: '🚄',
+    icon: Van,
     color: '#ec4899',
     bg: 'linear-gradient(135deg, rgba(236,72,153,0.3), rgba(236,72,153,0.1))'
   },
   {
     label: '注册用户',
     value: overview.value.totalUsers || 0,
-    icon: '👥',
+    icon: UserFilled,
     color: '#8b5cf6',
     bg: 'linear-gradient(135deg, rgba(139,92,246,0.3), rgba(139,92,246,0.1))'
   }
@@ -281,7 +289,7 @@ onBeforeUnmount(() => {
 }
 
 .db-clock {
-  font-family: 'JetBrains Mono', 'Courier New', monospace;
+  font-family: 'JetBrains Mono', 'SF Mono', Consolas, monospace;
   font-size: 14px;
   padding: 8px 16px;
   border-radius: 8px;
@@ -361,7 +369,7 @@ onBeforeUnmount(() => {
   font-size: 28px;
   font-weight: 800;
   color: var(--accent);
-  font-family: 'JetBrains Mono', 'Courier New', monospace;
+  font-family: 'JetBrains Mono', 'SF Mono', Consolas, monospace;
   line-height: 1.2;
 }
 
@@ -509,14 +517,17 @@ onBeforeUnmount(() => {
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: flex-end;
   gap: 4px;
   flex: 1;
   max-width: 40px;
+  height: 100%;
 }
 
 .trend-bar {
   width: 16px;
   min-height: 4px;
+  max-height: calc(100% - 44px);
   background: linear-gradient(180deg, #60a5fa, #3b82f6);
   border-radius: 4px 4px 0 0;
   transition: height 0.6s ease;

@@ -2,6 +2,7 @@
 import { onMounted, ref } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import request from '../utils/request'
+import AppNav from '../components/AppNav.vue'
 
 const activeTab = ref('users')
 const users = ref([])
@@ -133,7 +134,9 @@ onMounted(loadAll)
 </script>
 
 <template>
-  <div class="admin-page">
+  <div class="admin-shell">
+    <AppNav />
+    <div class="admin-page">
     <section class="admin-hero glass-card">
       <div class="admin-hero-text">
         <div class="admin-kicker">ADMIN CONSOLE</div>
@@ -284,6 +287,7 @@ onMounted(loadAll)
         <el-button type="primary" @click="saveTicket">确认</el-button>
       </template>
     </el-dialog>
+    </div>
   </div>
 </template>
 

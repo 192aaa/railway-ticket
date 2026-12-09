@@ -34,26 +34,7 @@
         </div>
       </div>
       <div class="nav">
-        <div class="nav-clock">
-          <div class="clock-date">{{ clock.date }}</div>
-          <div class="clock-time">
-            <span class="h">{{ clock.hh }}</span>
-            <span class="colon">:</span>
-            <span class="m">{{ clock.mm }}</span>
-            <span class="colon">:</span>
-            <span class="s">{{ clock.ss }}</span>
-          </div>
-          <div class="clock-week">{{ clock.week }}</div>
-        </div>
         <template v-if="userStore.isLoggedIn">
-          <div class="user-chip">
-            <div class="avatar">
-              {{
-                (userStore.userInfo?.realName || userStore.userInfo?.username || 'U').charAt(0).toUpperCase()
-              }}
-            </div>
-            <span class="username">{{ userStore.userInfo?.realName || userStore.userInfo?.username }}</span>
-          </div>
           <button
             v-ripple
             class="nav-btn"
@@ -65,12 +46,12 @@
           </button>
           <button
             v-ripple
-            class="nav-btn"
-            :class="{ active: isActive('/profile') }"
-            @click="$router.push('/profile')"
+            class="nav-btn primary"
+            :class="{ active: isActive('/orders') }"
+            @click="$router.push('/orders')"
           >
-            <el-icon><User /></el-icon>
-            个人中心
+            <el-icon><Tickets /></el-icon>
+            我的订单
           </button>
           <button
             v-ripple
@@ -86,19 +67,13 @@
             </div>
             消息
           </button>
+          <span class="nav-divider"></span>
           <button
             v-ripple
-            class="nav-btn primary"
-            :class="{ active: isActive('/orders') }"
-            @click="$router.push('/orders')"
-          >
-            <el-icon><Tickets /></el-icon>
-            我的订单
-          </button>
-          <button
-            v-ripple
-            class="nav-btn dashboard-btn"
+            class="nav-btn dashboard-btn icon-only"
             :class="{ active: isActive('/dashboard') }"
+            title="数据大屏"
+            aria-label="数据大屏"
             @click="$router.push('/dashboard')"
           >
             <svg
@@ -116,22 +91,23 @@
               <rect x="14" y="14" width="7" height="7" />
               <rect x="3" y="14" width="7" height="7" />
             </svg>
-            大屏
           </button>
           <button
             v-if="userStore.isAdmin"
             v-ripple
-            class="nav-btn admin-btn"
+            class="nav-btn admin-btn icon-only"
             :class="{ active: isActive('/admin') }"
+            title="管理后台"
+            aria-label="管理后台"
             @click="$router.push('/admin')"
           >
             <el-icon><Setting /></el-icon>
-            管理后台
           </button>
           <button
             v-ripple
-            class="nav-btn theme-btn"
+            class="nav-btn theme-btn icon-only"
             :title="isDark ? '切换浅色' : '切换深色'"
+            aria-label="切换主题"
             @click="toggleTheme"
           >
             <svg
@@ -169,10 +145,31 @@
               <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
             </svg>
           </button>
-          <button v-ripple class="nav-btn logout" :disabled="logoutLoading" @click="logout">
+          <button
+            v-ripple
+            class="nav-btn logout icon-only"
+            :disabled="logoutLoading"
+            :title="logoutLoading ? '退出中...' : '退出登录'"
+            aria-label="退出登录"
+            @click="logout"
+          >
             <el-icon><SwitchButton /></el-icon>
-            {{ logoutLoading ? '退出中...' : '退出' }}
           </button>
+          <div
+            class="user-chip"
+            role="button"
+            tabindex="0"
+            title="个人中心"
+            @click="$router.push('/profile')"
+            @keydown.enter="$router.push('/profile')"
+          >
+            <div class="avatar">
+              {{
+                (userStore.userInfo?.realName || userStore.userInfo?.username || 'U').charAt(0).toUpperCase()
+              }}
+            </div>
+            <span class="username">{{ userStore.userInfo?.realName || userStore.userInfo?.username }}</span>
+          </div>
         </template>
         <template v-else>
           <button v-ripple class="nav-btn" :class="{ active: isActive('/login') }" @click="goLogin">
@@ -188,10 +185,13 @@
             <el-icon><Plus /></el-icon>
             注册
           </button>
+          <span class="nav-divider"></span>
           <button
             v-ripple
-            class="nav-btn dashboard-btn"
+            class="nav-btn dashboard-btn icon-only"
             :class="{ active: isActive('/dashboard') }"
+            title="数据大屏"
+            aria-label="数据大屏"
             @click="$router.push('/dashboard')"
           >
             <svg
@@ -209,22 +209,23 @@
               <rect x="14" y="14" width="7" height="7" />
               <rect x="3" y="14" width="7" height="7" />
             </svg>
-            大屏
           </button>
           <button
             v-if="userStore.isAdmin"
             v-ripple
-            class="nav-btn admin-btn"
+            class="nav-btn admin-btn icon-only"
             :class="{ active: isActive('/admin') }"
+            title="管理后台"
+            aria-label="管理后台"
             @click="$router.push('/admin')"
           >
             <el-icon><Setting /></el-icon>
-            管理后台
           </button>
           <button
             v-ripple
-            class="nav-btn theme-btn"
+            class="nav-btn theme-btn icon-only"
             :title="isDark ? '切换浅色' : '切换深色'"
+            aria-label="切换主题"
             @click="toggleTheme"
           >
             <svg
@@ -269,10 +270,10 @@
 </template>
 
 <script setup>
-import { ref, reactive, onMounted, onBeforeUnmount, watch } from 'vue'
+import { ref, onMounted, onBeforeUnmount, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ElMessage, ElMessageBox } from 'element-plus'
-import { HomeFilled, Tickets, SwitchButton, User, Plus, Bell } from '@element-plus/icons-vue'
+import { HomeFilled, Tickets, SwitchButton, User, Plus, Bell, Setting } from '@element-plus/icons-vue'
 import { useUserStore } from '../stores/user'
 import request from '../utils/request'
 
@@ -284,7 +285,7 @@ const isScrolled = ref(false)
 const unreadCount = ref(0)
 
 const THEME_KEY = 'railflow_theme'
-const isDark = ref(true)
+const isDark = ref(false)
 function applyTheme() {
   document.documentElement.setAttribute('data-theme', isDark.value ? 'dark' : 'light')
 }
@@ -296,39 +297,10 @@ function toggleTheme() {
 function initTheme() {
   const saved = localStorage.getItem(THEME_KEY)
   if (saved) isDark.value = saved === 'dark'
-  else isDark.value = true
+  else isDark.value = false
   applyTheme()
 }
 initTheme()
-
-const clock = reactive({ date: '', hh: '00', mm: '00', ss: '00', week: '' })
-const WEEK_MAP = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六']
-let clockTimer = null
-
-function pad(n) {
-  return n < 10 ? '0' + n : '' + n
-}
-
-function tickClock() {
-  const d = new Date()
-  clock.date = `${d.getFullYear()}年${pad(d.getMonth() + 1)}月${pad(d.getDate())}日`
-  clock.hh = pad(d.getHours())
-  clock.mm = pad(d.getMinutes())
-  clock.ss = pad(d.getSeconds())
-  clock.week = WEEK_MAP[d.getDay()]
-}
-
-function startClock() {
-  tickClock()
-  clockTimer = setInterval(tickClock, 1000)
-}
-
-function stopClock() {
-  if (clockTimer) {
-    clearInterval(clockTimer)
-    clockTimer = null
-  }
-}
 
 let unreadTimer = null
 
@@ -378,13 +350,11 @@ function onScroll() {
 onMounted(() => {
   window.addEventListener('scroll', onScroll, { passive: true })
   window.addEventListener('railflow-refresh-unread', fetchUnread)
-  startClock()
   if (userStore.isLoggedIn) startUnreadPoll()
 })
 onBeforeUnmount(() => {
   window.removeEventListener('scroll', onScroll)
   window.removeEventListener('railflow-refresh-unread', fetchUnread)
-  stopClock()
   stopUnreadPoll()
 })
 
@@ -710,17 +680,17 @@ async function logout() {
 
 .msg-red-dot {
   position: absolute;
-  top: -8px;
-  right: -10px;
-  min-width: 18px;
-  height: 18px;
-  padding: 0 4px;
-  border-radius: 10px;
+  top: -10px;
+  right: -2px;
+  min-width: 12px;
+  height: 12px;
+  padding: 0 2px;
+  border-radius: 7px;
   background: linear-gradient(135deg, #ef4444, #f97316);
   color: white;
-  font-size: 10px;
+  font-size: 8px;
   font-weight: 700;
-  line-height: 18px;
+  line-height: 12px;
   text-align: center;
   box-shadow: 0 0 10px rgba(239, 68, 68, 0.5);
   animation: dotPop 0.4s ease-out;

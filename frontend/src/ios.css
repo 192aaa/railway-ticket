@@ -1,0 +1,1626 @@
+:root {
+  --ios-bg: #f5f5f7;
+  --ios-surface: #ffffff;
+  --ios-surface-2: #f2f2f7;
+  --ios-surface-3: #e9e9ee;
+  --ios-label: #1d1d1f;
+  --ios-secondary: #6e6e73;
+  --ios-tertiary: #8e8e93;
+  --ios-separator: rgba(60, 60, 67, 0.12);
+  --ios-blue: #007aff;
+  --ios-blue-hover: #0071eb;
+  --ios-red: #ff3b30;
+  --ios-green: #34c759;
+  --ios-orange: #ff9500;
+  --ios-radius: 18px;
+  --ios-shadow: 0 1px 2px rgba(0, 0, 0, 0.03), 0 8px 28px rgba(0, 0, 0, 0.045);
+  /* 浮层与玻璃材质 */
+  --ios-glass: rgba(255, 255, 255, 0.78);
+  --ios-glass-strong: rgba(255, 255, 255, 0.9);
+  --ios-glass-panel: rgba(255, 255, 255, 0.96);
+  --ios-glass-raised: rgba(255, 255, 255, 0.9);
+  --ios-glass-hint: rgba(255, 255, 255, 0.8);
+  --ios-overlay: rgba(0, 0, 0, 0.24);
+  --ios-shadow-nav: 0 8px 30px rgba(0, 0, 0, 0.055);
+  --ios-shadow-float: 0 24px 70px rgba(0, 0, 0, 0.18);
+  --ios-shadow-panel: 0 20px 60px rgba(0, 0, 0, 0.14);
+  /* 强调色浅底（用于选中态/状态块） */
+  --ios-blue-tint: rgba(0, 122, 255, 0.1);
+  --ios-blue-tint-soft: rgba(0, 122, 255, 0.08);
+  --ios-red-tint: rgba(255, 59, 48, 0.08);
+  --ios-red-tint-hover: rgba(255, 59, 48, 0.14);
+  --ios-red-tint-weak: rgba(255, 59, 48, 0.06);
+  --ios-green-tint: rgba(52, 199, 89, 0.08);
+  --ios-orange-tint: rgba(255, 149, 0, 0.1);
+  --ios-on-accent: #fff;
+}
+
+html[data-theme='dark'] {
+  --ios-bg: #000000;
+  --ios-surface: #1c1c1e;
+  --ios-surface-2: #2c2c2e;
+  --ios-surface-3: #3a3a3c;
+  --ios-label: #f5f5f7;
+  --ios-secondary: #98989f;
+  --ios-tertiary: #6e6e73;
+  --ios-separator: rgba(84, 84, 88, 0.55);
+  --ios-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 10px 30px rgba(0, 0, 0, 0.35);
+  --ios-glass: rgba(28, 28, 30, 0.8);
+  --ios-glass-strong: rgba(28, 28, 30, 0.92);
+  --ios-glass-panel: rgba(28, 28, 30, 0.96);
+  --ios-glass-raised: rgba(28, 28, 30, 0.9);
+  --ios-glass-hint: rgba(28, 28, 30, 0.85);
+  --ios-overlay: rgba(0, 0, 0, 0.6);
+  --ios-shadow-nav: 0 8px 30px rgba(0, 0, 0, 0.5);
+  --ios-shadow-float: 0 24px 70px rgba(0, 0, 0, 0.55);
+  --ios-shadow-panel: 0 20px 60px rgba(0, 0, 0, 0.55);
+  --ios-blue-tint: rgba(0, 122, 255, 0.18);
+  --ios-blue-tint-soft: rgba(0, 122, 255, 0.16);
+  --ios-red-tint: rgba(255, 59, 48, 0.14);
+  --ios-red-tint-hover: rgba(255, 59, 48, 0.24);
+  --ios-red-tint-weak: rgba(255, 59, 48, 0.12);
+  --ios-green-tint: rgba(52, 199, 89, 0.14);
+  --ios-orange-tint: rgba(255, 149, 0, 0.16);
+  --ios-on-accent: #fff;
+}
+
+html,
+body,
+#app {
+  background: var(--ios-bg) !important;
+  color: var(--ios-label) !important;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Helvetica Neue', Arial,
+    sans-serif !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body::before,
+body::after,
+.canvas-particles,
+.bg-beams,
+.bg-orb,
+.aurora,
+.cursor-glow,
+.shooting-stars,
+.hero-bg-blob,
+.auth-bg-blob,
+.hero-grid-bg {
+  display: none !important;
+}
+
+button,
+input,
+.el-input__inner,
+.el-textarea__inner {
+  font-family: inherit !important;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  letter-spacing: -0.025em;
+}
+
+a {
+  color: var(--ios-blue);
+}
+
+.ripple-ink,
+button[class*='search-btn'] .ripple-ink,
+button[class*='nav-btn'] .ripple-ink,
+.action-btn .ripple-ink {
+  background: rgba(0, 122, 255, 0.18) !important;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(142, 142, 147, 0.35);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+  border-radius: 8px;
+}
+
+#top-progress {
+  height: 2px !important;
+  background: var(--ios-blue) !important;
+  box-shadow: none !important;
+  transition:
+    width 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 0.2s ease !important;
+}
+#top-progress::after {
+  display: none !important;
+}
+
+.glass,
+.glass-card,
+.el-card {
+  background: var(--ios-surface) !important;
+  border: 1px solid var(--ios-separator) !important;
+  border-radius: var(--ios-radius) !important;
+  box-shadow: var(--ios-shadow) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.el-card__body {
+  padding: 24px !important;
+}
+
+.el-input__wrapper,
+.el-textarea__inner,
+.el-select__wrapper {
+  background: var(--ios-surface) !important;
+  border: 1px solid var(--ios-separator) !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+  transition:
+    border-color 0.18s ease,
+    box-shadow 0.18s ease !important;
+}
+.el-input__wrapper:hover,
+.el-textarea__inner:hover,
+.el-select__wrapper:hover {
+  border-color: rgba(0, 122, 255, 0.35) !important;
+  box-shadow: none !important;
+}
+.el-input__wrapper.is-focus,
+.el-textarea__inner:focus,
+.el-select__wrapper.is-focused {
+  border-color: var(--ios-blue) !important;
+  box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.14) !important;
+}
+.el-input__inner,
+.el-textarea__inner,
+.el-select__placeholder {
+  color: var(--ios-label) !important;
+}
+.el-input__inner::placeholder,
+.el-textarea__inner::placeholder,
+.el-select__placeholder.is-transparent {
+  color: var(--ios-tertiary) !important;
+}
+.el-input__prefix .el-icon,
+.el-input__suffix .el-icon {
+  color: var(--ios-tertiary) !important;
+}
+
+.el-button {
+  border-radius: 12px !important;
+  font-weight: 600 !important;
+  transition:
+    background 0.18s ease,
+    border-color 0.18s ease,
+    transform 0.18s ease !important;
+}
+.el-button:active {
+  transform: scale(0.97) !important;
+}
+.el-button--primary {
+  background: var(--ios-blue) !important;
+  border-color: var(--ios-blue) !important;
+  box-shadow: none !important;
+  color: var(--ios-on-accent) !important;
+}
+.el-button--primary:hover {
+  background: var(--ios-blue-hover) !important;
+  border-color: var(--ios-blue-hover) !important;
+  transform: none !important;
+  box-shadow: none !important;
+}
+.el-button:not(.is-link):not(.el-button--primary):not(.el-button--danger) {
+  background: var(--ios-surface) !important;
+  border-color: var(--ios-separator) !important;
+  color: var(--ios-label) !important;
+}
+.el-button:not(.is-link):not(.el-button--primary):not(.el-button--danger):hover {
+  background: var(--ios-surface-2) !important;
+  border-color: var(--ios-separator) !important;
+  transform: none !important;
+}
+.el-button--danger {
+  background: var(--ios-red) !important;
+  border-color: var(--ios-red) !important;
+  box-shadow: none !important;
+}
+.el-button.is-link {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  padding: 2px 0 !important;
+  height: auto !important;
+  min-height: 0 !important;
+  border-radius: 6px !important;
+}
+.el-button.is-link.el-button--primary {
+  color: var(--ios-blue) !important;
+}
+.el-button.is-link.el-button--warning {
+  color: var(--ios-orange) !important;
+}
+.el-button.is-link.el-button--danger {
+  color: var(--ios-red) !important;
+}
+.el-button.is-link:hover {
+  background: transparent !important;
+  opacity: 0.72;
+  transform: none !important;
+}
+
+.el-form-item__label {
+  color: var(--ios-secondary) !important;
+  font-weight: 500 !important;
+}
+.el-tag {
+  border-radius: 8px !important;
+  font-weight: 600 !important;
+}
+.el-empty__description p {
+  color: var(--ios-secondary) !important;
+}
+
+.el-table {
+  --el-table-bg-color: transparent;
+  --el-table-tr-bg-color: transparent;
+  --el-table-header-bg-color: var(--ios-surface-2);
+  --el-table-row-hover-bg-color: rgba(0, 122, 255, 0.05);
+  --el-table-border-color: var(--ios-separator);
+  --el-table-text-color: var(--ios-label);
+  --el-table-header-text-color: var(--ios-secondary);
+  background: transparent !important;
+}
+.el-table th.el-table__cell {
+  background: var(--ios-surface-2) !important;
+  color: var(--ios-secondary) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.02em !important;
+  text-transform: none !important;
+}
+.el-table td.el-table__cell {
+  border-bottom: 1px solid var(--ios-separator) !important;
+}
+.el-table--striped .el-table__body tr.el-table__row--striped td.el-table__cell {
+  background: rgba(0, 0, 0, 0.015) !important;
+}
+.el-table__body tr:hover > td.el-table__cell {
+  background: rgba(0, 122, 255, 0.045) !important;
+}
+
+.el-overlay {
+  background: rgba(0, 0, 0, 0.28) !important;
+  backdrop-filter: blur(6px) !important;
+}
+.el-dialog,
+.el-message-box,
+.el-message,
+.el-select-dropdown,
+.el-picker-panel,
+.el-popper.is-dark {
+  background: var(--ios-glass-panel) !important;
+  border: 1px solid var(--ios-separator) !important;
+  border-radius: 18px !important;
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.14) !important;
+  backdrop-filter: blur(24px) saturate(180%) !important;
+  color: var(--ios-label) !important;
+}
+.el-dialog::before {
+  display: none !important;
+}
+.el-message-box__header,
+.el-dialog__header {
+  background: transparent !important;
+  border-bottom: 1px solid var(--ios-separator) !important;
+}
+.el-message-box__title,
+.el-dialog__title {
+  color: var(--ios-label) !important;
+  font-size: 17px !important;
+  font-weight: 600 !important;
+}
+.el-message-box__content,
+.el-dialog__body,
+.el-message-box__btns,
+.el-dialog__footer {
+  color: var(--ios-secondary) !important;
+}
+.el-select-dropdown__item {
+  color: var(--ios-label) !important;
+  border-radius: 8px !important;
+}
+.el-select-dropdown__item.is-hovering {
+  background: var(--ios-surface-2) !important;
+  color: var(--ios-label) !important;
+}
+.el-select-dropdown__item.is-selected {
+  color: var(--ios-blue) !important;
+}
+
+.fade-enter-active,
+.fade-leave-active,
+.page-enter-active,
+.page-leave-active {
+  transition:
+    opacity 0.22s ease,
+    transform 0.22s ease !important;
+  animation: none !important;
+}
+.fade-enter-from,
+.page-enter-from {
+  opacity: 0 !important;
+  transform: translateY(8px) !important;
+}
+.fade-leave-to,
+.page-leave-to {
+  opacity: 0 !important;
+  transform: translateY(-4px) !important;
+}
+
+html[data-theme] .home,
+html[data-theme] .orders,
+html[data-theme] .profile,
+html[data-theme] .dashboard,
+html[data-theme] .messages-page,
+html[data-theme] .admin-page,
+html[data-theme] .auth-page {
+  background: var(--ios-bg) !important;
+}
+
+html[data-theme] .nav-bar {
+  background: var(--ios-glass) !important;
+  border: none !important;
+  border-bottom: 1px solid var(--ios-separator) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: blur(24px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
+}
+html[data-theme] .nav-bar.scrolled {
+  background: var(--ios-glass-strong) !important;
+  box-shadow: var(--ios-shadow-nav) !important;
+}
+html[data-theme] .nav-glow,
+html[data-theme] .logo-wrap::after {
+  display: none !important;
+}
+html[data-theme] .nav-inner {
+  max-width: 1240px;
+  padding: 14px 28px !important;
+}
+html[data-theme] .brand-title {
+  background: none !important;
+  -webkit-text-fill-color: var(--ios-label) !important;
+  color: var(--ios-label) !important;
+  font-size: 19px !important;
+  font-weight: 650 !important;
+  letter-spacing: -0.025em !important;
+  animation: none !important;
+}
+html[data-theme] .brand-sub {
+  color: var(--ios-tertiary) !important;
+  font-size: 10px !important;
+  letter-spacing: 2px !important;
+}
+html[data-theme] .train-icon {
+  animation: none !important;
+}
+html[data-theme] .nav-btn {
+  background: var(--ios-surface-2) !important;
+  border: 1px solid transparent !important;
+  border-radius: 999px !important;
+  box-shadow: none !important;
+  color: var(--ios-secondary) !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  min-height: 40px !important;
+  padding: 9px 16px !important;
+}
+html[data-theme] .nav-btn.icon-only {
+  width: 40px !important;
+  min-width: 40px !important;
+  padding: 0 !important;
+  justify-content: center !important;
+}
+html[data-theme] .nav-divider {
+  width: 1px !important;
+  height: 22px !important;
+  margin: 0 2px !important;
+  background: var(--ios-separator) !important;
+}
+html[data-theme] .nav-btn:hover:not(:disabled) {
+  background: var(--ios-surface-3) !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+html[data-theme] .nav-btn.active {
+  background: var(--ios-surface-3) !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  color: var(--ios-blue) !important;
+}
+html[data-theme] .nav-btn.primary,
+html[data-theme] .nav-btn.primary.active {
+  background: var(--ios-blue) !important;
+  border-color: var(--ios-blue) !important;
+  box-shadow: none !important;
+  color: var(--ios-on-accent) !important;
+}
+html[data-theme] .nav-btn.primary:hover:not(:disabled) {
+  background: var(--ios-blue-hover) !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+html[data-theme] .nav-btn.logout {
+  background: var(--ios-red-tint) !important;
+  border-color: transparent !important;
+  color: var(--ios-red) !important;
+}
+html[data-theme] .nav-btn.logout:hover:not(:disabled) {
+  background: var(--ios-red-tint-hover) !important;
+  border-color: transparent !important;
+  color: var(--ios-red) !important;
+}
+html[data-theme] .nav-btn.theme-btn,
+html[data-theme] .nav-btn.dashboard-btn {
+  background: var(--ios-surface-2) !important;
+  border-color: transparent !important;
+  color: var(--ios-secondary) !important;
+}
+html[data-theme] .nav-btn.theme-btn:hover,
+html[data-theme] .nav-btn.dashboard-btn:hover,
+html[data-theme] .nav-btn.dashboard-btn.active {
+  background: var(--ios-surface-3) !important;
+  border-color: transparent !important;
+  color: var(--ios-blue) !important;
+}
+html[data-theme] .user-chip {
+  background: transparent !important;
+  border: none !important;
+}
+html[data-theme] .avatar {
+  background: var(--ios-blue) !important;
+  box-shadow: none !important;
+}
+html[data-theme] .username {
+  color: var(--ios-label) !important;
+}
+html[data-theme] .nav-clock {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+html[data-theme] .nav-clock::before,
+html[data-theme] .nav-clock:hover {
+  box-shadow: none !important;
+  background: transparent !important;
+}
+html[data-theme] .clock-date,
+html[data-theme] .clock-week {
+  color: var(--ios-tertiary) !important;
+  letter-spacing: 0.02em !important;
+}
+html[data-theme] .clock-time .h,
+html[data-theme] .clock-time .m,
+html[data-theme] .clock-time .s {
+  background: none !important;
+  -webkit-text-fill-color: var(--ios-label) !important;
+  color: var(--ios-label) !important;
+  font-weight: 600 !important;
+}
+html[data-theme] .clock-time .colon {
+  color: var(--ios-tertiary) !important;
+  animation: none !important;
+}
+html[data-theme] .msg-red-dot {
+  background: var(--ios-red) !important;
+  box-shadow: none !important;
+  animation: none !important;
+}
+
+html[data-theme] .hero {
+  background: transparent !important;
+  padding: 72px 24px 40px !important;
+}
+html[data-theme] .hero-inner {
+  max-width: 1080px;
+  margin: 0 auto !important;
+}
+html[data-theme] .hero-title,
+html[data-theme] .auth-slogan {
+  color: var(--ios-label) !important;
+  font-size: clamp(32px, 5vw, 52px) !important;
+  font-weight: 700 !important;
+  line-height: 1.12 !important;
+  letter-spacing: -0.035em !important;
+}
+html[data-theme] .gradient-text {
+  background: none !important;
+  -webkit-background-clip: initial !important;
+  background-clip: initial !important;
+  -webkit-text-fill-color: var(--ios-label) !important;
+  color: var(--ios-label) !important;
+}
+html[data-theme] .hero-sub,
+html[data-theme] .auth-desc {
+  color: var(--ios-secondary) !important;
+  font-size: 17px !important;
+}
+html[data-theme] .search-box {
+  background: var(--ios-surface) !important;
+  border: 1px solid var(--ios-separator) !important;
+  border-radius: 24px !important;
+  box-shadow: var(--ios-shadow) !important;
+  padding: 32px !important;
+}
+html[data-theme] .search-row {
+  gap: 12px !important;
+  flex-wrap: nowrap !important;
+}
+html[data-theme] .station-group {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+}
+html[data-theme] .date-col {
+  flex: 0 0 170px !important;
+  min-width: 170px !important;
+}
+html[data-theme] .date-shortcuts {
+  flex: 0 0 auto !important;
+}
+html[data-theme] .search-btn {
+  flex: 0 0 auto !important;
+  min-width: 140px !important;
+  height: 48px !important;
+  padding: 0 24px !important;
+}
+html[data-theme] .search-box .el-input__wrapper {
+  min-height: 48px !important;
+  padding: 0 14px !important;
+}
+html[data-theme] .station-input .el-input__inner {
+  font-size: 16px !important;
+}
+html[data-theme] .station-label {
+  margin-bottom: 8px !important;
+}
+html[data-theme] .date-shortcut {
+  min-width: 48px !important;
+  padding: 7px 8px !important;
+}
+html[data-theme] .quick-tags {
+  margin-top: 18px !important;
+  gap: 8px !important;
+}
+html[data-theme] .station-label,
+html[data-theme] .quick-label {
+  color: var(--ios-tertiary) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.02em !important;
+}
+html[data-theme] .quick-tag,
+html[data-theme] .date-shortcut,
+html[data-theme] .filter-btn {
+  background: var(--ios-surface-2) !important;
+  border: 1px solid transparent !important;
+  border-radius: 999px !important;
+  box-shadow: none !important;
+  color: var(--ios-secondary) !important;
+}
+html[data-theme] .quick-tag.active,
+html[data-theme] .date-shortcut.active,
+html[data-theme] .filter-btn.active {
+  background: var(--ios-blue) !important;
+  border-color: var(--ios-blue) !important;
+  box-shadow: none !important;
+  color: var(--ios-on-accent) !important;
+}
+html[data-theme] .search-btn,
+html[data-theme] .submit-btn {
+  background: var(--ios-blue) !important;
+  border: none !important;
+  border-radius: 14px !important;
+  box-shadow: none !important;
+  color: var(--ios-on-accent) !important;
+}
+html[data-theme] .search-btn:hover,
+html[data-theme] .submit-btn:hover {
+  background: var(--ios-blue-hover) !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+html[data-theme] .search-btn:active,
+html[data-theme] .submit-btn:active {
+  transform: scale(0.98) !important;
+}
+html[data-theme] .filter-bar {
+  background: var(--ios-surface-2) !important;
+  border: none !important;
+  border-radius: 14px !important;
+  box-shadow: none !important;
+  padding: 4px !important;
+}
+html[data-theme] .results {
+  padding: 24px !important;
+}
+html[data-theme] .results-header h2,
+html[data-theme] .page-header h1,
+html[data-theme] .auth-title,
+html[data-theme] .db-header h1,
+html[data-theme] .admin-hero h1 {
+  color: var(--ios-label) !important;
+  font-size: 30px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.03em !important;
+}
+html[data-theme] .page-sub,
+html[data-theme] .auth-sub {
+  color: var(--ios-secondary) !important;
+  font-size: 15px !important;
+}
+html[data-theme] .stat-item,
+html[data-theme] .stat-card,
+html[data-theme] .section-card,
+html[data-theme] .ticket-card,
+html[data-theme] .chart-card,
+html[data-theme] .status-card,
+html[data-theme] .db-header,
+html[data-theme] .admin-hero,
+html[data-theme] .empty-state {
+  background: var(--ios-surface) !important;
+  border: 1px solid var(--ios-separator) !important;
+  border-radius: 20px !important;
+  box-shadow: var(--ios-shadow) !important;
+}
+html[data-theme] .train-card {
+  background: var(--ios-surface) !important;
+  border: 1px solid var(--ios-separator) !important;
+  border-radius: 20px !important;
+  box-shadow: var(--ios-shadow) !important;
+}
+html[data-theme] .hr-card,
+html[data-theme] .fav-route-card,
+html[data-theme] .seat-chip,
+html[data-theme] .td-seat-row {
+  background: var(--ios-surface-2) !important;
+  border: 1px solid transparent !important;
+  border-radius: 14px !important;
+  box-shadow: none !important;
+}
+html[data-theme] .hot-routes-wrap {
+  margin-top: 28px !important;
+  padding: 28px !important;
+}
+html[data-theme] .hr-grid {
+  grid-template-columns: repeat(4, 1fr) !important;
+  gap: 12px !important;
+}
+html[data-theme] .hr-card {
+  padding: 16px 14px !important;
+}
+html[data-theme] .hr-from,
+html[data-theme] .hr-to,
+html[data-theme] .hr-title {
+  color: var(--ios-label) !important;
+}
+html[data-theme] .auth-wrapper {
+  max-width: 960px;
+}
+html[data-theme] .auth-card {
+  padding: 32px !important;
+}
+html[data-theme] .msg-container {
+  background: var(--ios-surface) !important;
+  border: 1px solid var(--ios-separator) !important;
+  box-shadow: var(--ios-shadow) !important;
+}
+
+html[data-theme] .palette-overlay {
+  background: var(--ios-overlay) !important;
+  backdrop-filter: blur(8px) !important;
+}
+html[data-theme] .palette-box {
+  background: var(--ios-glass-panel) !important;
+  border: 1px solid var(--ios-separator) !important;
+  border-radius: 18px !important;
+  box-shadow: var(--ios-shadow-float) !important;
+}
+html[data-theme] .palette-input {
+  color: var(--ios-label) !important;
+  font-size: 16px !important;
+}
+html[data-theme] .palette-input::placeholder,
+html[data-theme] .pi-sub,
+html[data-theme] .pe-sub,
+html[data-theme] .palette-section-title {
+  color: var(--ios-tertiary) !important;
+}
+html[data-theme] .palette-item {
+  border-radius: 10px !important;
+  color: var(--ios-label) !important;
+}
+html[data-theme] .palette-item:hover,
+html[data-theme] .palette-item.active {
+  background: var(--ios-blue-tint) !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+html[data-theme] .pi-title,
+html[data-theme] .pe-text {
+  color: var(--ios-label) !important;
+}
+html[data-theme] .palette-close-btn,
+html[data-theme] .pi-hint,
+html[data-theme] .palette-footer kbd {
+  background: var(--ios-surface-2) !important;
+  border-color: transparent !important;
+  color: var(--ios-secondary) !important;
+}
+html[data-theme] .kbd-hint {
+  left: 24px !important;
+  right: auto !important;
+  bottom: 24px !important;
+  background: var(--ios-glass-hint) !important;
+  border: 1px solid var(--ios-separator) !important;
+  border-radius: 999px !important;
+  box-shadow: var(--ios-shadow) !important;
+}
+html[data-theme] .kbd-hint kbd {
+  background: var(--ios-surface-2) !important;
+  border-color: transparent !important;
+  color: var(--ios-secondary) !important;
+}
+html[data-theme] .kbd-hint .kbd-label {
+  color: var(--ios-secondary) !important;
+  border-color: var(--ios-separator) !important;
+}
+
+html[data-theme] .brand-title,
+html[data-theme] .brand-sub,
+html[data-theme] .username,
+html[data-theme] .nav-btn {
+  white-space: nowrap !important;
+}
+html[data-theme] .brand-sub {
+  font-size: 9px !important;
+  letter-spacing: 1px !important;
+}
+html[data-theme] .nav {
+  gap: 8px !important;
+  flex-wrap: nowrap !important;
+}
+html[data-theme] .user-chip {
+  margin-left: 4px !important;
+  padding: 4px 12px 4px 4px !important;
+  cursor: pointer !important;
+}
+html[data-theme] .user-chip:hover {
+  background: var(--ios-surface-2) !important;
+}
+html[data-theme] .nav-clock {
+  padding: 4px 10px !important;
+  margin-right: 0 !important;
+}
+
+html[data-theme] .back-to-top {
+  background: var(--ios-glass-raised) !important;
+  border: 1px solid var(--ios-separator) !important;
+  border-radius: 50% !important;
+  box-shadow: var(--ios-shadow) !important;
+  color: var(--ios-blue) !important;
+  width: 44px !important;
+  height: 44px !important;
+  bottom: 96px !important;
+  right: 24px !important;
+}
+html[data-theme] .back-to-top:hover {
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1) !important;
+  transform: translateY(-2px) !important;
+}
+html[data-theme] .kbd-hint,
+html[data-theme] .ai-fab {
+  background: var(--ios-blue) !important;
+  border-radius: 18px !important;
+  box-shadow: 0 8px 24px rgba(0, 122, 255, 0.26) !important;
+}
+html[data-theme] .ai-fab:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 12px 30px rgba(0, 122, 255, 0.32) !important;
+}
+html[data-theme] .fab-ring {
+  display: none !important;
+}
+html[data-theme] .ai-panel {
+  background: var(--ios-glass-panel) !important;
+  border: 1px solid var(--ios-separator) !important;
+  border-radius: 22px !important;
+  box-shadow: var(--ios-shadow-panel) !important;
+}
+
+html[data-theme] .empty-state {
+  padding: 56px 32px !important;
+}
+html[data-theme] .empty-state h3 {
+  color: var(--ios-label) !important;
+  font-size: 20px !important;
+  font-weight: 600 !important;
+}
+html[data-theme] .empty-state p {
+  color: var(--ios-secondary) !important;
+}
+html[data-theme] .empty-train-svg {
+  width: 120px !important;
+  height: 80px !important;
+}
+html[data-theme] .empty-filter-svg {
+  width: 120px !important;
+  height: 90px !important;
+}
+html[data-theme] .go-home-btn {
+  background: var(--ios-blue) !important;
+  border: none !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+  color: var(--ios-on-accent) !important;
+}
+
+html[data-theme] .hero-fade {
+  background: transparent !important;
+}
+html[data-theme] .section-header h3 {
+  color: var(--ios-label) !important;
+  font-size: 17px !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.01em !important;
+}
+html[data-theme] .db-header h1 {
+  background: none !important;
+  -webkit-text-fill-color: var(--ios-label) !important;
+}
+html[data-theme] .messages-page .search-box {
+  background: var(--ios-surface) !important;
+  border: 1px solid var(--ios-separator) !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+}
+html[data-theme] .messages-page .search-input {
+  background: transparent !important;
+  color: var(--ios-label) !important;
+}
+html[data-theme] .messages-page .search-input::placeholder {
+  color: var(--ios-tertiary) !important;
+}
+html[data-theme] .chat-input,
+html[data-theme] .user-search-input {
+  background: var(--ios-surface-2) !important;
+  border: 1px solid transparent !important;
+  color: var(--ios-label) !important;
+}
+html[data-theme] .chat-input::placeholder,
+html[data-theme] .user-search-input::placeholder {
+  color: var(--ios-tertiary) !important;
+}
+html[data-theme] .chat-input:focus,
+html[data-theme] .user-search-input:focus {
+  background: var(--ios-surface-2) !important;
+  border-color: var(--ios-blue) !important;
+}
+html[data-theme] .chat-input:disabled {
+  color: var(--ios-tertiary) !important;
+  opacity: 0.6 !important;
+}
+html[data-theme] .msg-bubble:not(.mine):not(.system) .bubble-text {
+  background: var(--ios-surface-2) !important;
+  border: 1px solid transparent !important;
+  color: var(--ios-label) !important;
+}
+html[data-theme] .msg-bubble.mine .bubble-text {
+  background: var(--ios-blue) !important;
+  box-shadow: none !important;
+  color: var(--ios-on-accent) !important;
+}
+html[data-theme] .bubble-sender-name,
+html[data-theme] .bubble-time {
+  color: var(--ios-tertiary) !important;
+}
+html[data-theme='light'] .sys-bubble {
+  background: rgba(255, 149, 0, 0.1) !important;
+  border-color: transparent !important;
+  color: #b45309 !important;
+}
+html[data-theme='dark'] .sys-bubble {
+  background: rgba(255, 149, 0, 0.16) !important;
+  border-color: transparent !important;
+  color: #ffb340 !important;
+}
+html[data-theme] .recent-item {
+  background: var(--ios-surface-2) !important;
+  border: 1px solid transparent !important;
+}
+html[data-theme] .recent-item:hover {
+  background: var(--ios-surface-3) !important;
+  border-color: transparent !important;
+  transform: none !important;
+}
+html[data-theme] .r-train {
+  color: var(--ios-label) !important;
+}
+html[data-theme] .r-route {
+  color: var(--ios-secondary) !important;
+}
+html[data-theme] .r-arrow,
+html[data-theme] .r-date {
+  color: var(--ios-tertiary) !important;
+}
+html[data-theme] .r-price {
+  color: var(--ios-blue) !important;
+}
+html[data-theme] .r-status {
+  border-radius: 999px !important;
+}
+html[data-theme='light'] .r-status.paid {
+  background: rgba(52, 199, 89, 0.12) !important;
+  color: #248a3d !important;
+}
+html[data-theme='light'] .r-status.refunded {
+  background: rgba(142, 142, 147, 0.14) !important;
+  color: var(--ios-secondary) !important;
+}
+html[data-theme='light'] .r-status.pending {
+  background: rgba(255, 149, 0, 0.14) !important;
+  color: #b25000 !important;
+}
+html[data-theme='dark'] .r-status.paid {
+  background: rgba(52, 199, 89, 0.18) !important;
+  color: #30d158 !important;
+}
+html[data-theme='dark'] .r-status.refunded {
+  background: rgba(142, 142, 147, 0.2) !important;
+  color: var(--ios-secondary) !important;
+}
+html[data-theme='dark'] .r-status.pending {
+  background: rgba(255, 149, 0, 0.2) !important;
+  color: #ffb340 !important;
+}
+html[data-theme] .sidebar-title {
+  background: none !important;
+  -webkit-text-fill-color: var(--ios-label) !important;
+  color: var(--ios-label) !important;
+}
+html[data-theme] .filter-tab,
+html[data-theme] .mark-all-btn {
+  background: var(--ios-surface-2) !important;
+  border: 1px solid transparent !important;
+  border-radius: 999px !important;
+  box-shadow: none !important;
+  color: var(--ios-secondary) !important;
+}
+html[data-theme] .filter-tab.active {
+  background: var(--ios-blue) !important;
+  border-color: var(--ios-blue) !important;
+  color: var(--ios-on-accent) !important;
+}
+html[data-theme] .conv-item {
+  border-radius: 12px !important;
+}
+html[data-theme] .conv-item:hover {
+  background: var(--ios-surface-2) !important;
+}
+html[data-theme] .conv-item.active {
+  background: var(--ios-blue-tint-soft) !important;
+}
+html[data-theme] .conv-name,
+html[data-theme] .chat-name {
+  color: var(--ios-label) !important;
+  font-weight: 600 !important;
+}
+html[data-theme] .conv-preview,
+html[data-theme] .chat-status {
+  color: var(--ios-secondary) !important;
+}
+html[data-theme] .conv-time {
+  color: var(--ios-tertiary) !important;
+}
+
+html[data-theme] .train-card {
+  padding: 24px !important;
+  border-radius: 20px !important;
+}
+html[data-theme] .train-card:hover {
+  transform: none !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.07) !important;
+}
+html[data-theme] .train-num,
+html[data-theme] .time-big {
+  color: var(--ios-label) !important;
+}
+html[data-theme] .station-name,
+html[data-theme] .duration,
+html[data-theme] .train-num-wrap .train-type-badge {
+  color: var(--ios-secondary) !important;
+}
+html[data-theme] .track-line {
+  background: var(--ios-blue) !important;
+  opacity: 0.28 !important;
+}
+html[data-theme] .track-dot.start,
+html[data-theme] .track-dot.end {
+  background: var(--ios-blue) !important;
+  box-shadow: none !important;
+}
+html[data-theme] .buy-btn {
+  background: var(--ios-blue) !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+  font-weight: 600 !important;
+  color: var(--ios-on-accent) !important;
+}
+html[data-theme] .buy-btn:hover:not(:disabled) {
+  background: var(--ios-blue-hover) !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+html[data-theme] .date-badge {
+  background: var(--ios-surface-2) !important;
+  border: none !important;
+  color: var(--ios-secondary) !important;
+}
+html[data-theme] .train-seats {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+  max-width: 260px !important;
+}
+html[data-theme] .seat-chip {
+  padding: 10px 12px !important;
+  border-radius: 12px !important;
+}
+html[data-theme] .seat-chip.ok {
+  background: var(--ios-green-tint) !important;
+  border-color: transparent !important;
+}
+html[data-theme] .seat-chip.tense {
+  background: var(--ios-orange-tint) !important;
+  border-color: transparent !important;
+}
+html[data-theme] .seat-chip.empty {
+  background: var(--ios-red-tint-weak) !important;
+  border-color: transparent !important;
+}
+html[data-theme] .seat-bar {
+  display: none !important;
+}
+
+html[data-theme] .ticket-card {
+  background: var(--ios-surface) !important;
+  border: 1px solid var(--ios-separator) !important;
+  border-radius: 18px !important;
+  box-shadow: var(--ios-shadow) !important;
+}
+html[data-theme] .ticket-card:hover {
+  border-color: var(--ios-separator) !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.07) !important;
+  transform: none !important;
+}
+html[data-theme] .ticket-left {
+  background: transparent !important;
+  border-right: 1px solid var(--ios-separator) !important;
+  padding: 24px !important;
+}
+html[data-theme] .ticket-right {
+  padding: 24px 22px !important;
+}
+html[data-theme] .ticket-edge,
+html[data-theme] .ticket-hole {
+  display: none !important;
+}
+html[data-theme] .ticket-grid {
+  gap: 12px 20px !important;
+}
+html[data-theme] .tg-label {
+  color: var(--ios-secondary) !important;
+  font-size: 12px !important;
+  letter-spacing: 0.02em !important;
+  text-transform: none !important;
+}
+html[data-theme] .tg-train {
+  color: var(--ios-label) !important;
+  font-size: 22px !important;
+  font-weight: 650 !important;
+}
+html[data-theme] .tg-seat {
+  color: var(--ios-blue) !important;
+  font-size: 16px !important;
+  font-weight: 600 !important;
+}
+html[data-theme] .tg-type,
+html[data-theme] .tg-name,
+html[data-theme] .tg-price {
+  color: var(--ios-label) !important;
+}
+html[data-theme] .tg-date {
+  color: var(--ios-secondary) !important;
+}
+html[data-theme] .rv-line {
+  background: var(--ios-blue) !important;
+  height: 2px !important;
+}
+html[data-theme] .rv-train-dot {
+  background: var(--ios-blue) !important;
+  box-shadow: none !important;
+}
+html[data-theme] .order-timeline {
+  border-top-color: var(--ios-separator) !important;
+}
+html[data-theme] .order-timeline .tl-label {
+  color: var(--ios-tertiary) !important;
+}
+html[data-theme] .order-timeline .tl-step.done .tl-label {
+  color: var(--ios-blue) !important;
+}
+
+html[data-theme] .not-found {
+  background: var(--ios-bg) !important;
+}
+html[data-theme] .nf-num span {
+  background: none !important;
+  -webkit-text-fill-color: var(--ios-label) !important;
+  color: var(--ios-label) !important;
+  font-size: 104px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.06em !important;
+}
+html[data-theme] .nf-title {
+  color: var(--ios-label) !important;
+  font-size: 28px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.02em !important;
+}
+html[data-theme] .nf-sub {
+  color: var(--ios-secondary) !important;
+}
+html[data-theme] .nf-btn {
+  background: var(--ios-blue) !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+  color: var(--ios-on-accent) !important;
+}
+html[data-theme] .nf-btn:hover {
+  box-shadow: 0 6px 18px rgba(0, 122, 255, 0.2) !important;
+  transform: translateY(-1px) !important;
+}
+
+@media (max-width: 1180px) {
+  html[data-theme] .nav-inner {
+    padding: 12px 20px !important;
+  }
+  html[data-theme] .brand-sub {
+    display: none !important;
+  }
+  html[data-theme] .nav-btn {
+    font-size: 13px !important;
+    padding: 8px 12px !important;
+  }
+  html[data-theme] .nav-btn.icon-only {
+    width: 38px !important;
+    min-width: 38px !important;
+  }
+}
+
+@media (max-width: 1080px) {
+  html[data-theme] .search-row {
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+  }
+  html[data-theme] .station-group,
+  html[data-theme] .date-col {
+    flex: 1 1 100% !important;
+  }
+  html[data-theme] .date-shortcuts {
+    flex: 1 1 auto !important;
+  }
+  html[data-theme] .search-btn {
+    flex: 0 0 150px !important;
+    width: 150px !important;
+    height: 48px !important;
+  }
+}
+
+@media (max-width: 720px) {
+  html[data-theme] .nav-inner {
+    padding: 10px 16px !important;
+  }
+  html[data-theme] .nav-btn {
+    width: 40px !important;
+    min-width: 40px !important;
+    padding: 0 !important;
+    justify-content: center !important;
+    font-size: 0 !important;
+  }
+  html[data-theme] .nav-btn .el-icon,
+  html[data-theme] .nav-btn svg {
+    font-size: 16px !important;
+  }
+  html[data-theme] .user-chip .username {
+    display: none !important;
+  }
+  html[data-theme] .user-chip {
+    padding: 4px !important;
+  }
+  html[data-theme] .hero {
+    padding: 48px 16px 28px !important;
+  }
+  html[data-theme] .search-box {
+    padding: 20px !important;
+    border-radius: 20px !important;
+  }
+  html[data-theme] .search-btn {
+    flex: 1 1 100% !important;
+    width: 100% !important;
+  }
+  html[data-theme] .hr-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+  html[data-theme] .kbd-hint {
+    display: none !important;
+  }
+  html[data-theme] .hot-routes-wrap {
+    padding: 20px !important;
+  }
+}
+
+@media (max-width: 1439px) {
+  html[data-theme] .kbd-hint {
+    display: none !important;
+  }
+}
+
+/* iOS dark theme */
+html[data-theme='dark'] .home,
+html[data-theme='dark'] .orders,
+html[data-theme='dark'] .profile,
+html[data-theme='dark'] .dashboard,
+html[data-theme='dark'] .messages-page,
+html[data-theme='dark'] .admin-shell,
+html[data-theme='dark'] .auth-page,
+html[data-theme='dark'] .not-found {
+  background: var(--ios-bg) !important;
+  color: var(--ios-label) !important;
+}
+
+html[data-theme='dark'] .nav-btn:hover:not(:disabled) {
+  color: var(--ios-label) !important;
+}
+
+html[data-theme='dark'] .search-box,
+html[data-theme='dark'] .train-card,
+html[data-theme='dark'] .ticket-card,
+html[data-theme='dark'] .stat-item,
+html[data-theme='dark'] .stat-card,
+html[data-theme='dark'] .section-card,
+html[data-theme='dark'] .chart-card,
+html[data-theme='dark'] .status-card,
+html[data-theme='dark'] .db-header,
+html[data-theme='dark'] .admin-hero,
+html[data-theme='dark'] .empty-state,
+html[data-theme='dark'] .hot-routes-wrap,
+html[data-theme='dark'] .msg-container,
+html[data-theme='dark'] .auth-card {
+  background: var(--ios-surface) !important;
+  border: 1px solid var(--ios-separator) !important;
+  box-shadow: var(--ios-shadow) !important;
+}
+html[data-theme='dark'] .station-label,
+html[data-theme='dark'] .quick-label,
+html[data-theme='dark'] .tg-label,
+html[data-theme='dark'] .tg-date {
+  color: var(--ios-tertiary) !important;
+}
+html[data-theme='dark'] .quick-tag,
+html[data-theme='dark'] .date-shortcut,
+html[data-theme='dark'] .filter-btn,
+html[data-theme='dark'] .filter-tab,
+html[data-theme='dark'] .mark-all-btn {
+  background: var(--ios-surface-2) !important;
+  border: 1px solid transparent !important;
+  color: var(--ios-secondary) !important;
+  box-shadow: none !important;
+}
+html[data-theme='dark'] .quick-tag.active,
+html[data-theme='dark'] .date-shortcut.active,
+html[data-theme='dark'] .filter-btn.active,
+html[data-theme='dark'] .filter-tab.active {
+  background: var(--ios-blue) !important;
+  border-color: var(--ios-blue) !important;
+  color: var(--ios-on-accent) !important;
+}
+html[data-theme='dark'] .search-btn,
+html[data-theme='dark'] .submit-btn,
+html[data-theme='dark'] .buy-btn,
+html[data-theme='dark'] .nf-btn {
+  background: var(--ios-blue) !important;
+  border: none !important;
+  box-shadow: none !important;
+  color: var(--ios-on-accent) !important;
+}
+html[data-theme='dark'] .search-btn:hover,
+html[data-theme='dark'] .submit-btn:hover,
+html[data-theme='dark'] .buy-btn:hover:not(:disabled),
+html[data-theme='dark'] .nf-btn:hover {
+  background: var(--ios-blue-hover) !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+html[data-theme='dark'] .results-header h2,
+html[data-theme='dark'] .page-header h1,
+html[data-theme='dark'] .auth-title,
+html[data-theme='dark'] .db-header h1,
+html[data-theme='dark'] .admin-hero h1,
+html[data-theme='dark'] .section-header h3,
+html[data-theme='dark'] .sidebar-title,
+html[data-theme='dark'] .nf-title,
+html[data-theme='dark'] .nf-num span,
+html[data-theme='dark'] .hr-title,
+html[data-theme='dark'] .time-big,
+html[data-theme='dark'] .train-num,
+html[data-theme='dark'] .conv-name,
+html[data-theme='dark'] .chat-name,
+html[data-theme='dark'] .tg-train,
+html[data-theme='dark'] .tg-type,
+html[data-theme='dark'] .tg-name,
+html[data-theme='dark'] .tg-price,
+html[data-theme='dark'] .empty-state h3 {
+  background: none !important;
+  -webkit-text-fill-color: var(--ios-label) !important;
+  color: var(--ios-label) !important;
+}
+html[data-theme='dark'] .page-sub,
+html[data-theme='dark'] .station-name,
+html[data-theme='dark'] .duration,
+html[data-theme='dark'] .conv-preview,
+html[data-theme='dark'] .chat-status,
+html[data-theme='dark'] .empty-state p,
+html[data-theme='dark'] .nf-sub {
+  color: var(--ios-secondary) !important;
+}
+html[data-theme='dark'] .track-line {
+  background: var(--ios-blue) !important;
+  opacity: 0.4 !important;
+}
+html[data-theme='dark'] .track-dot.start,
+html[data-theme='dark'] .track-dot.end,
+html[data-theme='dark'] .rv-train-dot {
+  background: var(--ios-blue) !important;
+  box-shadow: none !important;
+}
+html[data-theme='dark'] .date-badge {
+  background: var(--ios-surface-2) !important;
+  border: none !important;
+  color: var(--ios-secondary) !important;
+}
+html[data-theme='dark'] .seat-chip {
+  background: var(--ios-surface-2) !important;
+  border-color: transparent !important;
+}
+html[data-theme='dark'] .seat-chip.ok {
+  background: rgba(52, 199, 89, 0.14) !important;
+}
+html[data-theme='dark'] .seat-chip.tense {
+  background: rgba(255, 149, 0, 0.16) !important;
+}
+html[data-theme='dark'] .seat-chip.empty {
+  background: rgba(255, 59, 48, 0.12) !important;
+}
+html[data-theme='dark'] .hr-card,
+html[data-theme='dark'] .fav-route-card {
+  background: var(--ios-surface-2) !important;
+  border-color: transparent !important;
+}
+
+html[data-theme='dark'] .ticket-left {
+  background: transparent !important;
+  border-right: 1px solid var(--ios-separator) !important;
+}
+html[data-theme='dark'] .rv-line {
+  background: var(--ios-blue) !important;
+}
+html[data-theme='dark'] .order-timeline {
+  border-top-color: var(--ios-separator) !important;
+}
+html[data-theme='dark'] .order-timeline .tl-label {
+  color: var(--ios-tertiary) !important;
+}
+html[data-theme='dark'] .order-timeline .tl-step.done .tl-label {
+  color: var(--ios-blue) !important;
+}
+html[data-theme='dark'] .tg-label {
+  color: var(--ios-secondary) !important;
+}
+
+html[data-theme='dark'] .el-table,
+html[data-theme='dark'] .el-table__inner-wrapper,
+html[data-theme='dark'] .el-table__body-wrapper,
+html[data-theme='dark'] .el-table__body,
+html[data-theme='dark'] .el-table tr {
+  background: transparent !important;
+}
+html[data-theme='dark'] .el-table th.el-table__cell {
+  background: var(--ios-surface-2) !important;
+  color: var(--ios-secondary) !important;
+}
+html[data-theme='dark'] .el-table td.el-table__cell {
+  background: transparent !important;
+  color: var(--ios-label) !important;
+  border-bottom-color: var(--ios-separator) !important;
+}
+html[data-theme='dark'] .el-table__body tr:hover > td.el-table__cell {
+  background: rgba(0, 122, 255, 0.12) !important;
+}
+html[data-theme='dark'] .el-table--striped .el-table__body tr.el-table__row--striped td.el-table__cell {
+  background: rgba(255, 255, 255, 0.035) !important;
+}
+html[data-theme='dark'] .el-table__empty-text {
+  color: var(--ios-secondary) !important;
+}
+
+html[data-theme='dark'] .messages-page .search-box {
+  background: var(--ios-surface-2) !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+html[data-theme='dark'] .messages-page .search-input {
+  background: transparent !important;
+  color: var(--ios-label) !important;
+}
+html[data-theme='dark'] .messages-page .search-input::placeholder {
+  color: var(--ios-tertiary) !important;
+}
+html[data-theme='dark'] .conv-item:hover {
+  background: var(--ios-surface-2) !important;
+}
+html[data-theme='dark'] .sidebar-divider {
+  background: var(--ios-separator) !important;
+}
+
+html[data-theme='dark'] .test-hint {
+  background: var(--ios-surface-2) !important;
+  border: 1px solid var(--ios-separator) !important;
+  color: var(--ios-secondary) !important;
+}
+html[data-theme='dark'] .auth-slogan .gradient-text {
+  background: none !important;
+  -webkit-text-fill-color: var(--ios-label) !important;
+  color: var(--ios-label) !important;
+}
+
+html[data-theme='dark'] .el-picker-panel,
+html[data-theme='dark'] .el-select-dropdown {
+  --el-bg-color: #1c1c1e;
+  --el-bg-color-overlay: #1c1c1e;
+  --el-fill-color-blank: #1c1c1e;
+  --el-fill-color-light: #2c2c2e;
+  --el-fill-color: #2c2c2e;
+  --el-text-color-primary: #f5f5f7;
+  --el-text-color-regular: #f5f5f7;
+  --el-text-color-secondary: #98989f;
+  --el-text-color-placeholder: #6e6e73;
+  --el-border-color: rgba(84, 84, 88, 0.55);
+  --el-border-color-light: rgba(84, 84, 88, 0.45);
+  --el-border-color-lighter: rgba(84, 84, 88, 0.3);
+  --el-color-primary: #0a84ff;
+}
+html[data-theme='dark'] .el-popper {
+  background: #1c1c1e !important;
+  border-color: var(--ios-separator) !important;
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.55) !important;
+}
+html[data-theme='dark'] .el-popper__arrow::before {
+  background: #1c1c1e !important;
+  border-color: var(--ios-separator) !important;
+}
+html[data-theme='dark'] .el-tabs__nav-wrap::after {
+  background-color: var(--ios-separator) !important;
+}
+html[data-theme='dark'] .el-tabs__item {
+  color: var(--ios-secondary) !important;
+}
+html[data-theme='dark'] .el-tabs__item.is-active {
+  color: var(--ios-blue) !important;
+}
+html[data-theme='dark'] .el-date-table td.disabled .el-date-table-cell {
+  background: var(--ios-surface-2) !important;
+}
+html[data-theme='dark'] .el-date-table td.disabled .el-date-table-cell__text {
+  color: var(--ios-tertiary) !important;
+}
+html[data-theme='dark'] .el-dialog__header,
+html[data-theme='dark'] .el-message-box__header {
+  border-bottom-color: var(--ios-separator) !important;
+}
+html[data-theme='dark'] .el-dialog__title,
+html[data-theme='dark'] .el-message-box__title {
+  color: var(--ios-label) !important;
+}
+
+html[data-theme='dark'] .not-found {
+  background: var(--ios-bg) !important;
+}
+
+html[data-theme='dark'] .back-to-top:hover {
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4) !important;
+}
+
+@media (max-width: 1080px) {
+  html[data-theme] .search-btn {
+    flex: 0 0 150px !important;
+    width: 150px !important;
+  }
+}
+@media (max-width: 720px) {
+  html[data-theme] .hr-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+  html[data-theme] .search-btn {
+    flex: 1 1 100% !important;
+    width: 100% !important;
+  }
+}
+
+html[data-theme] .nav-btn,
+html[data-theme] .quick-tag,
+html[data-theme] .date-shortcut,
+html[data-theme] .filter-btn,
+html[data-theme] .filter-tab,
+html[data-theme] .buy-btn,
+html[data-theme] .search-btn,
+html[data-theme] .submit-btn,
+html[data-theme] .go-home-btn,
+html[data-theme] .nf-btn,
+html[data-theme] .ai-fab,
+html[data-theme] .back-to-top,
+html[data-theme] .el-button {
+  transition:
+    background-color 0.18s ease,
+    color 0.18s ease,
+    border-color 0.18s ease,
+    box-shadow 0.18s ease,
+    transform 0.12s ease !important;
+}
+html[data-theme] .nav-btn:active,
+html[data-theme] .quick-tag:active,
+html[data-theme] .date-shortcut:active,
+html[data-theme] .filter-btn:active,
+html[data-theme] .buy-btn:active,
+html[data-theme] .search-btn:active,
+html[data-theme] .submit-btn:active,
+html[data-theme] .go-home-btn:active,
+html[data-theme] .nf-btn:active,
+html[data-theme] .ai-fab:active,
+html[data-theme] .back-to-top:active {
+  transform: scale(0.97) !important;
+}
+html[data-theme] .glass-card,
+html[data-theme] .train-card,
+html[data-theme] .ticket-card,
+html[data-theme] .stat-card,
+html[data-theme] .hr-card,
+html[data-theme] .conv-item {
+  transition:
+    box-shadow 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease !important;
+}
+

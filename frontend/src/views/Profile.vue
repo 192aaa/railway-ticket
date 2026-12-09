@@ -98,7 +98,9 @@
           :class="{ disabled: !s.route }"
           @click="s.route && $router.push(s.route)"
         >
-          <div class="stat-icon" :style="{ background: s.bg }">{{ s.icon }}</div>
+          <div class="stat-icon" :style="{ background: s.bg, color: s.color }">
+            <el-icon><component :is="s.icon" /></el-icon>
+          </div>
           <div class="stat-info">
             <div class="stat-num">
               {{ animatedNums[s.label] !== undefined ? animatedNums[s.label] : s.value }}
@@ -112,7 +114,7 @@
       <div class="sections">
         <div class="section-card glass-card">
           <div class="section-header">
-            <h3>⭐ 收藏车次</h3>
+            <h3>收藏车次</h3>
             <button v-if="favorites.length" class="section-clear" @click="clearAllFavs">清空</button>
           </div>
           <div v-if="favorites.length" class="fav-list">
@@ -159,7 +161,7 @@
 
         <div class="section-card glass-card">
           <div class="section-header">
-            <h3>👥 常用购票人</h3>
+            <h3>常用购票人</h3>
             <button class="section-add" @click="openAddPax">+ 添加</button>
           </div>
           <div v-if="savedPassengers.length" class="pax-list">
@@ -204,7 +206,7 @@
 
         <div class="section-card glass-card">
           <div class="section-header">
-            <h3>📋 最近订单</h3>
+            <h3>最近订单</h3>
             <router-link to="/orders" class="section-more">查看全部 →</router-link>
           </div>
           <div v-if="recentOrders.length" class="recent-list">
@@ -321,6 +323,7 @@
 <script setup>
 import { ref, computed, onMounted, reactive } from 'vue'
 import { useRouter } from 'vue-router'
+import { Tickets, CircleCheck, RefreshLeft, Wallet } from '@element-plus/icons-vue'
 import { useUserStore } from '../stores/user.js'
 import request from '../utils/request'
 import AppNav from '../components/AppNav.vue'
@@ -365,19 +368,35 @@ const statsList = computed(() => {
     {
       label: '全部订单',
       value: orders.value.length,
-      icon: '📋',
+      icon: Tickets,
       bg: 'rgba(59,130,246,0.15)',
+      color: '#0a84ff',
       route: '/orders'
     },
-    { label: '有效订单', value: paid, icon: '✅', bg: 'rgba(16,185,129,0.15)', route: '/orders?status=PAID' },
+    {
+      label: '有效订单',
+      value: paid,
+      icon: CircleCheck,
+      bg: 'rgba(16,185,129,0.15)',
+      color: '#10b981',
+      route: '/orders?status=PAID'
+    },
     {
       label: '已退票',
       value: refunded,
-      icon: '↩️',
+      icon: RefreshLeft,
       bg: 'rgba(249,115,22,0.15)',
+      color: '#f97316',
       route: '/orders?status=REFUNDED'
     },
-    { label: '总消费', value: '¥' + totalSpent.value, icon: '💰', bg: 'rgba(251,191,36,0.15)', route: null }
+    {
+      label: '总消费',
+      value: '¥' + totalSpent.value,
+      icon: Wallet,
+      bg: 'rgba(251,191,36,0.15)',
+      color: '#f59e0b',
+      route: null
+    }
   ]
 })
 

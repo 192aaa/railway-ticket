@@ -10,6 +10,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
+    "test:theme": "playwright test tests/e2e/theme-consistency.spec.js",
     "test:all": "npm run test && npm run test:e2e",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",

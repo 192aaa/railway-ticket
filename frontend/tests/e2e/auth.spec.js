@@ -87,7 +87,7 @@ test('登录存储令牌，退出清理会话', async ({ page }) => {
   expect(await page.evaluate(() => sessionStorage.getItem('refreshToken'))).toBe('refresh-initial')
 
   // 退出有二次确认弹窗，确认后才清除会话并跳转
-  await page.getByRole('button', { name: '退出', exact: true }).click()
+  await page.getByRole('button', { name: '退出登录', exact: true }).click()
   await page.locator('.el-message-box').getByRole('button', { name: '退出' }).click()
 
   await expect(page).toHaveURL(/\/login/)

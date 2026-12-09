@@ -1,167 +1,181 @@
 <template>
-  <div class="app-shell">
-    <canvas ref="particleCanvas" class="canvas-particles"></canvas>
+  <el-config-provider :locale="zhCn">
+    <div class="app-shell">
+      <canvas ref="particleCanvas" class="canvas-particles"></canvas>
 
-    <div class="bg-beams">
-      <div class="beam beam-1"></div>
-      <div class="beam beam-2"></div>
-      <div class="beam beam-3"></div>
-    </div>
-    <div class="bg-orb orb-a"></div>
-    <div class="bg-orb orb-b"></div>
-    <div class="bg-orb orb-c"></div>
+      <div class="bg-beams">
+        <div class="beam beam-1"></div>
+        <div class="beam beam-2"></div>
+        <div class="beam beam-3"></div>
+      </div>
+      <div class="bg-orb orb-a"></div>
+      <div class="bg-orb orb-b"></div>
+      <div class="bg-orb orb-c"></div>
 
-    <div class="aurora">
-      <div class="aurora-band band-1"></div>
-      <div class="aurora-band band-2"></div>
-      <div class="aurora-band band-3"></div>
-    </div>
+      <div class="aurora">
+        <div class="aurora-band band-1"></div>
+        <div class="aurora-band band-2"></div>
+        <div class="aurora-band band-3"></div>
+      </div>
 
-    <div ref="cursorGlow" class="cursor-glow"></div>
-    <div ref="shootingStars" class="shooting-stars"></div>
+      <div ref="cursorGlow" class="cursor-glow"></div>
+      <div ref="shootingStars" class="shooting-stars"></div>
 
-    <div id="top-progress"></div>
+      <div id="top-progress"></div>
 
-    <div class="page-layer">
-      <router-view v-slot="{ Component, route }">
-        <component :is="Component" :key="route.fullPath" />
-      </router-view>
-      <BackToTop />
-    </div>
+      <div class="page-layer">
+        <router-view v-slot="{ Component, route }">
+          <component :is="Component" :key="route.fullPath" />
+        </router-view>
+        <BackToTop />
+      </div>
 
-    <Transition name="palette">
-      <div v-if="paletteOpen" class="palette-overlay" @click.self="closePalette" @keydown.esc="closePalette">
-        <div class="palette-box" role="dialog">
-          <div class="palette-input-wrap">
-            <svg
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              class="palette-search-icon"
-            >
-              <circle cx="11" cy="11" r="8" />
-              <line x1="21" y1="21" x2="16.65" y2="16.65" />
-            </svg>
-            <input
-              ref="paletteInputRef"
-              v-model="paletteQuery"
-              class="palette-input"
-              placeholder="搜索热门路线、车次号、页面跳转..."
-              @keydown.up.prevent="paletteUp"
-              @keydown.down.prevent="paletteDown"
-              @keydown.enter.prevent="paletteEnter"
-            />
-            <span class="palette-close-btn" @click="closePalette">ESC</span>
-          </div>
+      <Transition name="palette">
+        <div v-if="paletteOpen" class="palette-overlay" @click.self="closePalette" @keydown.esc="closePalette">
+          <div class="palette-box" role="dialog">
+            <div class="palette-input-wrap">
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="palette-search-icon"
+              >
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+              <input
+                ref="paletteInputRef"
+                v-model="paletteQuery"
+                class="palette-input"
+                placeholder="搜索热门路线、车次号、页面跳转..."
+                @keydown.up.prevent="paletteUp"
+                @keydown.down.prevent="paletteDown"
+                @keydown.enter.prevent="paletteEnter"
+              />
+              <span class="palette-close-btn" @click="closePalette">ESC</span>
+            </div>
 
-          <div class="palette-body">
-            <template v-if="paletteQuery.trim()">
-              <div v-if="paletteFilteredRoutes.length" class="palette-section">
-                <div class="palette-section-title">🚄 热门路线</div>
-                <button
-                  v-for="(r, i) in paletteFilteredRoutes"
-                  :key="'r' + i"
-                  class="palette-item"
-                  :class="{ active: paletteActiveIdx === i }"
-                  @click="paletteSelectRoute(r)"
-                >
-                  <span class="pi-icon">🎯</span>
-                  <div class="pi-body">
-                    <div class="pi-title">{{ r.from }} → {{ r.to }}</div>
-                    <div class="pi-sub">{{ r.train }}</div>
-                  </div>
-                  <span class="pi-hint">{{ r.dur }}</span>
-                </button>
-              </div>
+            <div class="palette-body">
+              <template v-if="paletteQuery.trim()">
+                <div v-if="paletteFilteredRoutes.length" class="palette-section">
+                  <div class="palette-section-title">热门路线</div>
+                  <button
+                    v-for="(r, i) in paletteFilteredRoutes"
+                    :key="'r' + i"
+                    class="palette-item"
+                    :class="{ active: paletteActiveIdx === i }"
+                    @click="paletteSelectRoute(r)"
+                  >
+                    <span class="pi-icon"><el-icon><Aim /></el-icon></span>
+                    <div class="pi-body">
+                      <div class="pi-title">{{ r.from }} → {{ r.to }}</div>
+                      <div class="pi-sub">{{ r.train }}</div>
+                    </div>
+                    <span class="pi-hint">{{ r.dur }}</span>
+                  </button>
+                </div>
 
-              <div v-if="paletteFilteredPages.length" class="palette-section">
-                <div class="palette-section-title">📄 页面跳转</div>
-                <button
-                  v-for="(p, i) in paletteFilteredPages"
-                  :key="'p' + i"
-                  class="palette-item"
-                  :class="{ active: paletteActiveIdx === paletteFilteredRoutes.length + i }"
-                  @click="paletteGoPage(p)"
-                >
-                  <span class="pi-icon">{{ p.icon }}</span>
-                  <div class="pi-body">
-                    <div class="pi-title">{{ p.label }}</div>
-                    <div class="pi-sub">{{ p.path }}</div>
-                  </div>
-                  <span class="pi-hint">↵</span>
-                </button>
-              </div>
+                <div v-if="paletteFilteredPages.length" class="palette-section">
+                  <div class="palette-section-title">页面跳转</div>
+                  <button
+                    v-for="(p, i) in paletteFilteredPages"
+                    :key="'p' + i"
+                    class="palette-item"
+                    :class="{ active: paletteActiveIdx === paletteFilteredRoutes.length + i }"
+                    @click="paletteGoPage(p)"
+                  >
+                    <span class="pi-icon"><el-icon><component :is="p.icon" /></el-icon></span>
+                    <div class="pi-body">
+                      <div class="pi-title">{{ p.label }}</div>
+                      <div class="pi-sub">{{ p.path }}</div>
+                    </div>
+                    <span class="pi-hint">↵</span>
+                  </button>
+                </div>
 
-              <div v-if="!paletteFilteredRoutes.length && !paletteFilteredPages.length" class="palette-empty">
-                <div class="pe-emoji">🔍</div>
-                <div class="pe-text">没有匹配的结果</div>
-                <div class="pe-sub">试试输入「北京上海」「G7」或「订单」</div>
-              </div>
-            </template>
-            <template v-else>
-              <div class="palette-section">
-                <div class="palette-section-title">⚡ 快捷页面</div>
-                <button
-                  v-for="(p, i) in palettePages"
-                  :key="'pq' + i"
-                  class="palette-item"
-                  :class="{ active: paletteActiveIdx === i }"
-                  @click="paletteGoPage(p)"
-                >
-                  <span class="pi-icon">{{ p.icon }}</span>
-                  <div class="pi-body">
-                    <div class="pi-title">{{ p.label }}</div>
-                    <div class="pi-sub">{{ p.path }}</div>
-                  </div>
-                  <span class="pi-hint">↵</span>
-                </button>
-              </div>
+                <div v-if="!paletteFilteredRoutes.length && !paletteFilteredPages.length" class="palette-empty">
+                  <div class="pe-emoji"><el-icon><Search /></el-icon></div>
+                  <div class="pe-text">没有匹配的结果</div>
+                  <div class="pe-sub">试试输入「北京上海」「G7」或「订单」</div>
+                </div>
+              </template>
+              <template v-else>
+                <div class="palette-section">
+                  <div class="palette-section-title">快捷页面</div>
+                  <button
+                    v-for="(p, i) in palettePages"
+                    :key="'pq' + i"
+                    class="palette-item"
+                    :class="{ active: paletteActiveIdx === i }"
+                    @click="paletteGoPage(p)"
+                  >
+                    <span class="pi-icon"><el-icon><component :is="p.icon" /></el-icon></span>
+                    <div class="pi-body">
+                      <div class="pi-title">{{ p.label }}</div>
+                      <div class="pi-sub">{{ p.path }}</div>
+                    </div>
+                    <span class="pi-hint">↵</span>
+                  </button>
+                </div>
 
-              <div class="palette-section">
-                <div class="palette-section-title">🔥 热门路线</div>
-                <button
-                  v-for="(r, i) in paletteHotRoutes"
-                  :key="'ph' + i"
-                  class="palette-item"
-                  :class="{ active: paletteActiveIdx === palettePages.length + i }"
-                  @click="paletteSelectRoute(r)"
-                >
-                  <span class="pi-icon">🎯</span>
-                  <div class="pi-body">
-                    <div class="pi-title">{{ r.from }} → {{ r.to }}</div>
-                    <div class="pi-sub">{{ r.train }}</div>
-                  </div>
-                  <span class="pi-hint">{{ r.dur }}</span>
-                </button>
-              </div>
-            </template>
-          </div>
+                <div class="palette-section">
+                  <div class="palette-section-title">热门路线</div>
+                  <button
+                    v-for="(r, i) in paletteHotRoutes"
+                    :key="'ph' + i"
+                    class="palette-item"
+                    :class="{ active: paletteActiveIdx === palettePages.length + i }"
+                    @click="paletteSelectRoute(r)"
+                  >
+                    <span class="pi-icon"><el-icon><Aim /></el-icon></span>
+                    <div class="pi-body">
+                      <div class="pi-title">{{ r.from }} → {{ r.to }}</div>
+                      <div class="pi-sub">{{ r.train }}</div>
+                    </div>
+                    <span class="pi-hint">{{ r.dur }}</span>
+                  </button>
+                </div>
+              </template>
+            </div>
 
-          <div class="palette-footer">
-            <span class="pf-hint"><kbd>↑</kbd><kbd>↓</kbd> 选择</span>
-            <span class="pf-hint"><kbd>↵</kbd> 确认</span>
-            <span class="pf-hint"><kbd>Esc</kbd> 关闭</span>
-            <span class="pf-hint"><kbd>Ctrl</kbd>+<kbd>K</kbd> 呼出</span>
+            <div class="palette-footer">
+              <span class="pf-hint"><kbd>↑</kbd><kbd>↓</kbd> 选择</span>
+              <span class="pf-hint"><kbd>↵</kbd> 确认</span>
+              <span class="pf-hint"><kbd>Esc</kbd> 关闭</span>
+              <span class="pf-hint"><kbd>Ctrl</kbd>+<kbd>K</kbd> 呼出</span>
+            </div>
           </div>
         </div>
-      </div>
-    </Transition>
+      </Transition>
 
-    <div v-if="!paletteOpen && showKbdHint" class="kbd-hint" @click="openPalette">
-      <kbd>Ctrl</kbd>+<kbd>K</kbd>
-      <span class="kbd-label">搜索</span>
+      <div v-if="!paletteOpen && showKbdHint" class="kbd-hint" @click="openPalette">
+        <kbd>Ctrl</kbd>+<kbd>K</kbd>
+        <span class="kbd-label">搜索</span>
+      </div>
     </div>
-  </div>
+  </el-config-provider>
 </template>
 
 <script setup>
 import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
 import { useRouter } from 'vue-router'
+import {
+  HomeFilled,
+  Tickets,
+  ChatDotRound,
+  UserFilled,
+  DataAnalysis,
+  Lock,
+  Plus,
+  Aim,
+  Search
+} from '@element-plus/icons-vue'
+import zhCn from 'element-plus/es/locale/lang/zh-cn'
 import BackToTop from './components/BackToTop.vue'
 
 const router = useRouter()
@@ -177,13 +191,13 @@ const paletteActiveIdx = ref(0)
 const showKbdHint = ref(true)
 
 const palettePages = [
-  { label: '首页 · 查票', path: '/', icon: '🏠' },
-  { label: '我的订单', path: '/orders', icon: '🎫' },
-  { label: '消息中心', path: '/messages', icon: '💬' },
-  { label: '个人中心', path: '/profile', icon: '👤' },
-  { label: '数据大屏', path: '/dashboard', icon: '📊' },
-  { label: '登录', path: '/login', icon: '🔐' },
-  { label: '注册', path: '/register', icon: '✨' }
+  { label: '首页 · 查票', path: '/', icon: HomeFilled },
+  { label: '我的订单', path: '/orders', icon: Tickets },
+  { label: '消息中心', path: '/messages', icon: ChatDotRound },
+  { label: '个人中心', path: '/profile', icon: UserFilled },
+  { label: '数据大屏', path: '/dashboard', icon: DataAnalysis },
+  { label: '登录', path: '/login', icon: Lock },
+  { label: '注册', path: '/register', icon: Plus }
 ]
 
 const paletteHotRoutes = [
@@ -652,6 +666,10 @@ html[data-theme='light'] .glass-card {
 html[data-theme='light'] .glass-card * {
   color: #1e293b;
 }
+html[data-theme='light'] .glass-card .el-icon,
+html[data-theme='light'] .glass-card .el-icon * {
+  color: inherit;
+}
 
 html[data-theme='light'] .glass {
   background: rgba(255, 255, 255, 0.58) !important;
@@ -720,6 +738,10 @@ html[data-theme='light'] .train-card {
 }
 html[data-theme='light'] .train-card * {
   color: #1e293b;
+}
+html[data-theme='light'] .train-card .el-icon,
+html[data-theme='light'] .train-card .el-icon * {
+  color: inherit;
 }
 
 html[data-theme='light'] .bg-orb {

@@ -312,6 +312,7 @@
             :class="{ active: timeFilter === opt.value }"
             @click="timeFilter = opt.value"
           >
+            <el-icon v-if="opt.icon" class="opt-icon"><component :is="opt.icon" /></el-icon>
             {{ opt.label }}
           </button>
         </div>
@@ -428,10 +429,9 @@
                 <span class="seat-price">¥{{ seat.price }}</span>
               </div>
               <div class="seat-bottom">
-                <span v-if="seat.count > 0" class="seat-count"
-                  >{{ seat.count >= 10 ? '充足' : seat.count <= 3 ? '仅剩' : '' }}
-                  {{ seat.count > 3 ? '' : seat.count + '张' }}</span
-                >
+                <span v-if="seat.count > 0" class="seat-count">{{
+                  seat.count >= 10 ? '充足' : `仅剩 ${seat.count} 张`
+                }}</span>
                 <span v-else class="seat-count sold-out">无票</span>
               </div>
               <div class="seat-bar">
@@ -533,7 +533,6 @@
 
       <div v-if="!searching && results.length <= 3" class="hot-routes-wrap glass-card">
         <div class="hr-title">
-          <span class="hr-icon">🔥</span>
           <span>热门路线 · 一键查票</span>
         </div>
         <div class="hr-grid">
@@ -566,7 +565,7 @@
               <div class="td-title">
                 <span class="td-train-num">{{ trainDetail?.trainNumber }}</span>
                 <span class="td-type">{{ trainDetail?.seatTypes || '高铁' }}</span>
-                <span class="td-date">📅 {{ queryForm.date }}</span>
+                <span class="td-date">{{ queryForm.date }}</span>
               </div>
               <button class="td-close" @click="trainDetailVisible = false">
                 <svg
@@ -605,7 +604,7 @@
             </div>
 
             <div class="td-stops-section">
-              <div class="td-section-title">🚉 经停站信息</div>
+              <div class="td-section-title">经停站信息</div>
               <div v-if="tdLoading" class="td-loading">
                 <div class="td-spinner"></div>
                 加载经停站...
@@ -639,7 +638,7 @@
             </div>
 
             <div class="td-seats-section">
-              <div class="td-section-title">💺 座位余票</div>
+              <div class="td-section-title">座位余票</div>
               <div class="td-seats-grid">
                 <div
                   v-for="seat in getSeatOptions(trainDetail)"
@@ -799,9 +798,13 @@
         <div class="bd-train-no">{{ buyDialogData.train?.trainNumber }}</div>
         <div class="bd-train-route">
           <span class="bd-station">{{ buyDialogData.train?.fromStation }}</span>
-          <span class="bd-time">{{ buyDialogData.train?.startTime }}</span>
+          <span class="bd-time">
+            {{ buyDialogData.train?.startTime?.split('T')[1]?.substring(0, 5) || buyDialogData.train?.startTime }}
+          </span>
           <span class="bd-arrow">→</span>
-          <span class="bd-time">{{ buyDialogData.train?.endTime }}</span>
+          <span class="bd-time">
+            {{ buyDialogData.train?.endTime?.split('T')[1]?.substring(0, 5) || buyDialogData.train?.endTime }}
+          </span>
           <span class="bd-station">{{ buyDialogData.train?.toStation }}</span>
         </div>
       </div>
@@ -936,6 +939,7 @@
 <script setup>
 import { ref, reactive, computed, onMounted, onBeforeUnmount, onUnmounted, watch } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
+import { Sunrise, Sunny, MoonNight } from '@element-plus/icons-vue'
 import request from '../utils/request'
 import { useUserStore } from '../stores/user.js'
 import AppNav from '../components/AppNav.vue'
@@ -1118,9 +1122,9 @@ const trainTypeOptions = [
 ]
 const timeOptions = [
   { label: '全部', value: 'all' },
-  { label: '🌅 上午', value: 'morning' },
-  { label: '☀️ 下午', value: 'afternoon' },
-  { label: '🌙 夜间', value: 'night' }
+  { label: '上午', value: 'morning', icon: Sunrise },
+  { label: '下午', value: 'afternoon', icon: Sunny },
+  { label: '夜间', value: 'night', icon: MoonNight }
 ]
 
 function matchTrainType(train, filter) {
@@ -2306,6 +2310,9 @@ function goToOrders() {
   font-weight: 600;
   cursor: pointer;
   transition: all 0.2s ease;
+}
+.filter-btn .opt-icon {
+  font-size: 12px;
 }
 
 .filter-btn:hover {
@@ -4492,6 +4499,21 @@ html[data-theme='light'] .seat-price {
 }
 html[data-theme='light'] .seat-bar {
   background: rgba(148, 163, 184, 0.2);
+}
+
+/* 深色底上提高席别价格/余票文字的亮度，保证对比度 */
+html[data-theme='dark'] .seat-price {
+  color: #fcd34d;
+}
+html[data-theme='dark'] .seat-chip.ok .seat-count {
+  color: #34d399;
+}
+html[data-theme='dark'] .seat-chip.tense .seat-count {
+  color: #fbbf24;
+}
+html[data-theme='dark'] .seat-chip.empty .seat-count,
+html[data-theme='dark'] .seat-count.sold-out {
+  color: #f87171;
 }
 
 html[data-theme='light'] .search-box {
