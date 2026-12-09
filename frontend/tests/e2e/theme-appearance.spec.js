@@ -305,12 +305,11 @@ test('后台表格与标签页：深色表头与激活态蓝色', async ({ page 
     expect(res[theme].headColor.value, `${theme} 表头文字未使用 --ios-secondary`).toBe(
       res[theme].headColor.expected
     )
+    expect(res[theme].activeTab.value, `${theme} 激活标签未使用 --ios-blue`).toBe(
+      res[theme].activeTab.expected
+    )
   }
 
-  // 浅色沿用 Element 默认主色，深色单独改成 iOS 蓝
-  expect(res.dark.activeTab.value, '深色激活标签未使用 --ios-blue').toBe(
-    res.dark.activeTab.expected
-  )
   expect(luminance(res.dark.headBg.value), '深色表头应为暗色').toBeLessThan(0.2)
   expect(luminance(res.dark.headColor.value), '深色表头文字应为浅字').toBeGreaterThan(0.25)
 })

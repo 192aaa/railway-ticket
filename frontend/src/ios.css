@@ -1531,13 +1531,13 @@ html[data-theme='dark'] .el-popper__arrow::before {
   background: #1c1c1e !important;
   border-color: var(--ios-separator) !important;
 }
-html[data-theme='dark'] .el-tabs__nav-wrap::after {
+html[data-theme] .el-tabs__nav-wrap::after {
   background-color: var(--ios-separator) !important;
 }
-html[data-theme='dark'] .el-tabs__item {
+html[data-theme] .el-tabs__item {
   color: var(--ios-secondary) !important;
 }
-html[data-theme='dark'] .el-tabs__item.is-active {
+html[data-theme] .el-tabs__item.is-active {
   color: var(--ios-blue) !important;
 }
 html[data-theme='dark'] .el-date-table td.disabled .el-date-table-cell {
