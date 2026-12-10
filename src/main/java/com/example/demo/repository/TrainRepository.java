@@ -18,4 +18,6 @@ public interface TrainRepository extends JpaRepository<Train, Long> {
     boolean existsByTrainNumber(String trainNumber);
 
     boolean existsByFromStationIdOrToStationId(Long fromStationId, Long toStationId);
+
+    List<Train> findByTrainNumberContaining(String trainNumber);
 }

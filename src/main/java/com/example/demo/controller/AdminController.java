@@ -6,6 +6,7 @@ import com.example.demo.entity.Station;
 import com.example.demo.entity.Ticket;
 import com.example.demo.entity.Train;
 import com.example.demo.entity.User;
+import com.example.demo.search.SearchIndexer;
 import com.example.demo.service.AdminService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -30,9 +31,17 @@ import java.util.Map;
 public class AdminController {
 
     private final AdminService adminService;
+    private final SearchIndexer searchIndexer;
 
-    public AdminController(AdminService adminService) {
+    public AdminController(AdminService adminService, SearchIndexer searchIndexer) {
         this.adminService = adminService;
+        this.searchIndexer = searchIndexer;
+    }
+
+    @Operation(summary = "重建搜索索引（ES 未启用时返回 0）")
+    @PostMapping("/search/reindex")
+    public Result<Integer> reindex() {
+        return Result.success(searchIndexer.reindexAll());
     }
 
     @Operation(summary = "用户列表")

@@ -8,6 +8,7 @@ import com.example.demo.entity.Ticket;
 import com.example.demo.entity.Train;
 import com.example.demo.entity.User;
 import com.example.demo.entity.UserRole;
+import com.example.demo.search.SearchIndexer;
 import com.example.demo.repository.OrderOutboxRepository;
 import com.example.demo.repository.OrderRepository;
 import com.example.demo.repository.StationRepository;
@@ -32,6 +33,7 @@ public class AdminService {
     private final TicketCacheVersion ticketCacheVersion;
     private final OrderOutboxRepository orderOutboxRepository;
     private final OrderEventWorker orderEventWorker;
+    private final SearchIndexer searchIndexer;
 
     public AdminService(UserRepository userRepository,
                         OrderRepository orderRepository,
@@ -40,7 +42,8 @@ public class AdminService {
                         TicketRepository ticketRepository,
                         TicketCacheVersion ticketCacheVersion,
                         OrderOutboxRepository orderOutboxRepository,
-                        OrderEventWorker orderEventWorker) {
+                        OrderEventWorker orderEventWorker,
+                        SearchIndexer searchIndexer) {
         this.userRepository = userRepository;
         this.orderRepository = orderRepository;
         this.stationRepository = stationRepository;
@@ -49,6 +52,7 @@ public class AdminService {
         this.ticketCacheVersion = ticketCacheVersion;
         this.orderOutboxRepository = orderOutboxRepository;
         this.orderEventWorker = orderEventWorker;
+        this.searchIndexer = searchIndexer;
     }
 
     // ---------- 发件箱 / 死信补偿 ----------
@@ -102,7 +106,9 @@ public class AdminService {
             throw new BusinessException("站点名称已存在");
         }
         station.setName(station.getName().trim());
-        return stationRepository.save(station);
+        Station saved = stationRepository.save(station);
+        searchIndexer.upsertStation(saved);
+        return saved;
     }
 
     @Transactional
@@ -111,6 +117,7 @@ public class AdminService {
             throw new BusinessException("该站点仍被车次引用，无法删除");
         }
         stationRepository.deleteById(id);
+        searchIndexer.removeStation(id);
     }
 
     // ---------- 车次 ----------
@@ -133,7 +140,9 @@ public class AdminService {
             throw new BusinessException("起点或终点站不存在");
         }
         train.setTrainNumber(train.getTrainNumber().trim());
-        return trainRepository.save(train);
+        Train saved = trainRepository.save(train);
+        searchIndexer.upsertTrain(saved);
+        return saved;
     }
 
     @Transactional
@@ -143,6 +152,7 @@ public class AdminService {
         }
         ticketRepository.findByTrainId(id).forEach(ticketRepository::delete);
         trainRepository.deleteById(id);
+        searchIndexer.removeTrain(id);
     }
 
     // ---------- 余票 ----------

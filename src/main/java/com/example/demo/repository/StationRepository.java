@@ -9,4 +9,6 @@ public interface StationRepository extends JpaRepository<Station, Long> {
     List<Station> findByNameContaining(String keyword);
 
     Station findByName(String name);
+
+    List<Station> findByNameContainingOrCityContaining(String name, String city);
 }

@@ -5,11 +5,13 @@ import com.example.demo.entity.Station;
 import com.example.demo.entity.Ticket;
 import com.example.demo.entity.User;
 import com.example.demo.entity.UserRole;
+import com.example.demo.repository.OrderOutboxRepository;
 import com.example.demo.repository.OrderRepository;
 import com.example.demo.repository.StationRepository;
 import com.example.demo.repository.TicketRepository;
 import com.example.demo.repository.TrainRepository;
 import com.example.demo.repository.UserRepository;
+import com.example.demo.search.SearchIndexer;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -35,6 +37,9 @@ class AdminServiceTest {
     @Mock private TrainRepository trainRepository;
     @Mock private TicketRepository ticketRepository;
     @Mock private TicketCacheVersion ticketCacheVersion;
+    @Mock private OrderOutboxRepository orderOutboxRepository;
+    @Mock private OrderEventWorker orderEventWorker;
+    @Mock private SearchIndexer searchIndexer;
     @InjectMocks private AdminService adminService;
 
     @Test
