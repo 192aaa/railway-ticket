@@ -309,13 +309,19 @@
   > 验收: buy 同事务写 PENDING 订单 + order_outbox 事件；worker 扣票/选座/状态机流转 PAID/通知/缓存失效；事件幂等、指数退避最多 8 次、DEAD 死信、超时 PROCESSING 回收、管理端死信查询与 requeue；RabbitMQ 可选（默认 worker 轮询兜底）；前端订单页 PENDING 静默轮询、下单弹窗改异步语义
   > 证据: `entity/OrderStateMachine.java`、`entity/OrderOutboxEvent.java`、`repository/OrderOutboxRepository.java`、`service/OrderFulfillmentService.java`、`service/OrderEventWorker.java`、`mq/*`、`db/migration/V4__order_outbox.sql`、`docker-compose.yml` rabbitmq 服务、`views/Orders.vue` 轮询、`views/Home.vue` 文案；`OrderStateMachineTest` 3 例 + `OrderServiceTest` 6 例 + `OrderFulfillmentServiceTest` 3 例 + `OrderEventWorkerTest` 6 例；`.\mvnw.cmd -B test` → 69 tests / 0 failures / 6 skipped；前端 lint/format/test/build 全绿
 
+## Phase 12: ES 搜索（P1，进行中）
+
+- [ ] T118 [中] [宪法 I] 用 Elasticsearch 替代站点/车次的 LIKE 搜索，支持模糊匹配、相关性排序；MySQL 作为索引来源与 ES 不可用时的兜底
+  > 计划: 引入 `spring-boot-starter-data-elasticsearch`；新增 `StationDocument` / `TrainDocument` 与 `SearchRepository`；全量同步器（启动/手动）从 MySQL 灌数到 ES；管理端站点/车次 CRUD 后增量同步；`/api/station/search` 与 `/api/train/search` 优先走 ES，失败降级 LIKE；Compose 加 elasticsearch 单节点（可选 profile）与 `ES_ENABLED` 开关；单测 + 集成测试
+- [ ] T119 [中] [宪法 IV] 压测与容量报告：记录 LIKE 与 ES 在批量数据下的响应对比，写入 `docs/PERF.md`
+
 ## 统计
 
 | 状态 | 数量 |
 | --- | --- |
 | 已完成 | 64 |
-| 待办 | 0 |
-| 合计 | 64 |
+| 待办 | 2 |
+| 合计 | 66 |
 
 Phase 8/9/10/11 全部完成。第二批新增完成：T107、T108、T111、T113；第三批新增完成：T116；第四批新增完成：T117。
 
