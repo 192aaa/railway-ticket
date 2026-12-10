@@ -1624,3 +1624,148 @@ html[data-theme] .conv-item {
     border-color 0.2s ease !important;
 }
 
+/* ==========================================================
+   iOS 视觉皮肤 · 移动端基础适配
+   桌面端 env() 为 0，不影响 PC 视觉；仅让 iOS 设备不出错
+   ========================================================== */
+
+/* 关闭 iOS 点击高亮闪烁，统一由 :active / v-ripple 反馈 */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* 禁止整页橡皮筋回弹；左右留出横屏刘海安全区 */
+body {
+  overscroll-behavior-y: none;
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+
+/* 刘海 / 灵动岛：导航栏顶部让出状态栏高度 */
+.nav-bar {
+  padding-top: env(safe-area-inset-top);
+}
+
+/* 底部悬浮元素避让 Home 指示条 */
+.back-to-top {
+  bottom: calc(32px + env(safe-area-inset-bottom));
+}
+
+.ai-chat-wrap {
+  bottom: calc(24px + env(safe-area-inset-bottom));
+}
+
+/* 视口高度用 dvh 跟随地址栏伸缩，避免 iOS Safari 跳动 */
+@supports (min-height: 100dvh) {
+  html,
+  body,
+  #app,
+  .app-shell,
+  .home,
+  .dashboard,
+  .auth-page,
+  .messages-page,
+  .orders,
+  .profile,
+  .not-found {
+    min-height: 100dvh !important;
+  }
+
+  .msg-container {
+    min-height: calc(100dvh - 180px) !important;
+  }
+
+  .ai-panel {
+    max-height: calc(100dvh - 120px) !important;
+  }
+}
+
+/* 移动端输入框 ≥16px，避免 iOS Safari 聚焦时整页自动放大 */
+@media (max-width: 720px) {
+  html[data-theme] input,
+  html[data-theme] textarea,
+  html[data-theme] select,
+  html[data-theme] .el-input__inner,
+  html[data-theme] .el-textarea__inner {
+    font-size: 16px !important;
+  }
+
+  .back-to-top {
+    bottom: calc(24px + env(safe-area-inset-bottom));
+  }
+}
+
+/* WebKit 自动填充背景覆盖，避免 iOS 记住密码时输入框变黄底 */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill,
+select:-webkit-autofill {
+  -webkit-text-fill-color: var(--ios-label);
+  -webkit-box-shadow: 0 0 0 1000px var(--ios-surface) inset;
+  box-shadow: 0 0 0 1000px var(--ios-surface) inset;
+  caret-color: var(--ios-label);
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+/* 去除移动端 300ms 双击缩放延迟（保留双指缩放） */
+button,
+[role='button'],
+a,
+input[type='button'],
+input[type='submit'] {
+  touch-action: manipulation;
+}
+
+/* iOS 惯性滚动 */
+.msg-container,
+.chat-body,
+.conv-list,
+.palette-body,
+.el-table__body-wrapper {
+  -webkit-overflow-scrolling: touch;
+}
+
+/* 触控目标 ≥ 44pt（仅移动端，桌面端不受影响） */
+@media (max-width: 720px) {
+  html[data-theme] .nav-btn,
+  html[data-theme] .nav-btn.icon-only,
+  html[data-theme] .user-chip,
+  html[data-theme] .filter-tab,
+  html[data-theme] .filter-btn,
+  html[data-theme] .quick-tag,
+  html[data-theme] .date-shortcut,
+  html[data-theme] .mark-all-btn,
+  html[data-theme] .buy-btn,
+  html[data-theme] .search-btn,
+  html[data-theme] .submit-btn,
+  html[data-theme] .expand-btn,
+  html[data-theme] .load-earlier-btn,
+  html[data-theme] .send-btn,
+  html[data-theme] .sa-btn,
+  html[data-theme] .back-btn,
+  html[data-theme] .new-msg-btn,
+  html[data-theme] .modal-close,
+  html[data-theme] .td-close,
+  html[data-theme] .go-home-btn,
+  html[data-theme] .nf-btn,
+  html[data-theme] .ai-fab {
+    min-height: 44px !important;
+  }
+
+  html[data-theme] .nav-btn,
+  html[data-theme] .nav-btn.icon-only,
+  html[data-theme] .back-btn,
+  html[data-theme] .new-msg-btn,
+  html[data-theme] .modal-close,
+  html[data-theme] .td-close,
+  html[data-theme] .ai-fab {
+    min-width: 44px !important;
+  }
+}
+

@@ -23,6 +23,9 @@ import './ios.css'
 
 const savedTheme = localStorage.getItem('railflow_theme')
 document.documentElement.setAttribute('data-theme', savedTheme === 'dark' ? 'dark' : 'light')
+document
+  .querySelector('meta[name="theme-color"]')
+  ?.setAttribute('content', savedTheme === 'dark' ? '#000000' : '#f5f5f7')
 
 const app = createApp(App)
 

@@ -288,6 +288,9 @@ const THEME_KEY = 'railflow_theme'
 const isDark = ref(false)
 function applyTheme() {
   document.documentElement.setAttribute('data-theme', isDark.value ? 'dark' : 'light')
+  document
+    .querySelector('meta[name="theme-color"]')
+    ?.setAttribute('content', isDark.value ? '#000000' : '#f5f5f7')
 }
 function toggleTheme() {
   isDark.value = !isDark.value

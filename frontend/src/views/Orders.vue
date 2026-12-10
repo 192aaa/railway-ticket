@@ -54,7 +54,7 @@
         class="order-list stagger-children"
       >
         <div
-          v-for="(order, idx) in filteredOrders"
+          v-for="(order, idx) in visibleOrders"
           :key="order.id"
           class="ticket-card glass-card"
           :data-oid="order.id"
@@ -302,6 +302,41 @@
           <p>快去首页买一张票吧</p>
           <button class="go-home-btn" @click="$router.push('/home')">去购票</button>
         </template>
+      </div>
+
+      <div v-if="filteredOrders.length > INITIAL_ORDER_COUNT" class="expand-toggle">
+        <button v-if="hasMoreOrders" class="expand-btn" @click="loadMoreOrders">
+          <span>加载更多（还有 {{ remainingOrders }} 张）</span>
+          <svg
+            class="expand-chevron"
+            width="14"
+            height="14"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <polyline points="6 9 12 15 18 9" />
+          </svg>
+        </button>
+        <button v-else class="expand-btn" @click="collapseOrders">
+          <span>收起</span>
+          <svg
+            class="expand-chevron up"
+            width="14"
+            height="14"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <polyline points="6 9 12 15 18 9" />
+          </svg>
+        </button>
       </div>
 
       <el-dialog
@@ -590,6 +625,26 @@ const filteredOrders = computed(() => {
   )
 })
 
+const INITIAL_ORDER_COUNT = 5
+const ORDER_BATCH = 5
+const visibleCount = ref(INITIAL_ORDER_COUNT)
+const visibleOrders = computed(() => filteredOrders.value.slice(0, visibleCount.value))
+const hasMoreOrders = computed(() => visibleCount.value < filteredOrders.value.length)
+const remainingOrders = computed(() =>
+  Math.max(0, filteredOrders.value.length - visibleCount.value)
+)
+
+function loadMoreOrders() {
+  visibleCount.value = Math.min(
+    filteredOrders.value.length,
+    visibleCount.value + ORDER_BATCH
+  )
+}
+
+function collapseOrders() {
+  visibleCount.value = INITIAL_ORDER_COUNT
+}
+
 const filterTabs = computed(() => [
   { key: 'ALL', label: '全部', count: orders.value.length },
   { key: 'PAID', label: '有效', count: counts.value.paid },
@@ -598,6 +653,7 @@ const filterTabs = computed(() => [
 ])
 
 function setFilter(key) {
+  visibleCount.value = INITIAL_ORDER_COUNT
   if (key === 'ALL') {
     router.replace({ path: '/orders' })
   } else {
@@ -972,6 +1028,41 @@ async function refund(id) {
   display: flex;
   flex-direction: column;
   gap: 18px;
+}
+
+.expand-toggle {
+  display: flex;
+  justify-content: center;
+  margin-top: 22px;
+}
+
+.expand-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 26px;
+  border-radius: 100px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #93c5fd;
+  background: rgba(59, 130, 246, 0.1);
+  border: 1px solid rgba(96, 165, 250, 0.35);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.expand-btn:hover {
+  background: rgba(59, 130, 246, 0.2);
+  border-color: rgba(96, 165, 250, 0.6);
+  color: #bfdbfe;
+}
+
+.expand-chevron {
+  transition: transform 0.25s ease;
+}
+
+.expand-chevron.up {
+  transform: rotate(180deg);
 }
 
 .ticket-card {

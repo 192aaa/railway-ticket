@@ -107,13 +107,21 @@
             </div>
 
             <div ref="chatBodyRef" class="chat-body">
+              <div v-if="chatHistory.length > INITIAL_HISTORY_COUNT" class="load-earlier">
+                <button v-if="hasMoreHistory" class="load-earlier-btn" @click="loadMoreHistory">
+                  查看更早的消息（还有 {{ hiddenHistoryCount }} 条）
+                </button>
+                <button v-else class="load-earlier-btn" @click="collapseHistory">
+                  收起较早消息
+                </button>
+              </div>
               <div v-if="chatHistory.length === 0" class="empty-chat">
                 <div class="empty-icon"><el-icon><ChatDotRound /></el-icon></div>
                 <p>暂无聊天记录</p>
               </div>
 
               <div
-                v-for="(msg, idx) in chatHistory"
+                v-for="(msg, idx) in visibleHistory"
                 :key="msg.id || idx"
                 class="msg-bubble"
                 :class="{ mine: msg.senderId === myUserId, system: msg.type === 'SYSTEM' }"
@@ -231,6 +239,23 @@ const searchedUsers = ref([])
 const searchUserLoading = ref(false)
 const filterType = ref('all')
 
+const INITIAL_HISTORY_COUNT = 8
+const HISTORY_BATCH = 8
+const visibleCount = ref(INITIAL_HISTORY_COUNT)
+const visibleHistory = computed(() => chatHistory.value.slice(-visibleCount.value))
+const hasMoreHistory = computed(() => chatHistory.value.length > visibleCount.value)
+const hiddenHistoryCount = computed(() =>
+  Math.max(0, chatHistory.value.length - visibleCount.value)
+)
+
+function loadMoreHistory() {
+  visibleCount.value += HISTORY_BATCH
+}
+
+function collapseHistory() {
+  visibleCount.value = INITIAL_HISTORY_COUNT
+}
+
 const filterTabs = computed(() => [
   { label: '全部', value: 'all' },
   { label: '系统通知', value: 'system' },
@@ -306,6 +331,7 @@ async function loadUnreadCount() {
 }
 
 async function showConv(conv, { markRead = false } = {}) {
+  visibleCount.value = INITIAL_HISTORY_COUNT
   activeConv.value = conv
   activeConvId.value = conv.conversationId
   autoMarkRead = markRead
@@ -711,6 +737,30 @@ watch(
   display: flex;
   flex-direction: column;
   gap: 14px;
+}
+
+.load-earlier {
+  display: flex;
+  justify-content: center;
+  padding: 2px 0 8px;
+}
+
+.load-earlier-btn {
+  padding: 6px 18px;
+  border-radius: 100px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #93c5fd;
+  background: rgba(59, 130, 246, 0.1);
+  border: 1px solid rgba(96, 165, 250, 0.3);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.load-earlier-btn:hover {
+  background: rgba(59, 130, 246, 0.2);
+  border-color: rgba(96, 165, 250, 0.55);
+  color: #bfdbfe;
 }
 
 .msg-bubble {

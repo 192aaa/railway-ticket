@@ -555,8 +555,6 @@
       </div>
     </section>
 
-    <Fireworks v-if="showFireworks" :show="showFireworks" @done="showFireworks = false" />
-
     <Teleport to="body">
       <Transition name="payfade">
         <div v-if="trainDetailVisible" class="td-overlay" @click.self="trainDetailVisible = false">
@@ -943,7 +941,6 @@ import { Sunrise, Sunny, MoonNight } from '@element-plus/icons-vue'
 import request from '../utils/request'
 import { useUserStore } from '../stores/user.js'
 import AppNav from '../components/AppNav.vue'
-import Fireworks from '../components/Fireworks.vue'
 import AIChat from '../components/AIChat.vue'
 
 const userStore = useUserStore()
@@ -1012,7 +1009,6 @@ const results = ref([])
 const searched = ref(false)
 const searching = ref(false)
 const buyingRowId = ref(null)
-const showFireworks = ref(false)
 const successVisible = ref(false)
 const successData = reactive({
   trainNumber: '',
@@ -1487,7 +1483,6 @@ onBeforeUnmount(() => {
   trainDetailVisible.value = false
   payVisible.value = false
   successVisible.value = false
-  showFireworks.value = false
   if (queryForm.fromStation || queryForm.toStation) {
     localStorage.setItem(
       uk('last_search'),
@@ -1670,7 +1665,6 @@ function closeDetailAndBuy() {
 
 function closeSuccess() {
   successVisible.value = false
-  showFireworks.value = false
 }
 
 async function buyTicket(row) {
@@ -1807,7 +1801,6 @@ async function doBuy(row, seatType, passengerName, passengerIdCard) {
       passenger: passengerName
     })
     successVisible.value = true
-    showFireworks.value = true
     window.dispatchEvent(new Event('railflow-refresh-unread'))
   } finally {
     buyingRowId.value = null
@@ -1816,7 +1809,6 @@ async function doBuy(row, seatType, passengerName, passengerIdCard) {
 
 function goToOrders() {
   successVisible.value = false
-  showFireworks.value = false
   router.push('/orders')
 }
 </script>
@@ -3283,19 +3275,9 @@ html[data-theme='light'] .hr-rail {
   position: absolute;
   inset: -2px;
   border-radius: 26px;
-  background: linear-gradient(135deg, rgba(16, 185, 129, 0.4), transparent 50%, rgba(59, 130, 246, 0.3));
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.22), transparent 55%, rgba(59, 130, 246, 0.18));
   z-index: -1;
-  animation: successGlow 3s ease-in-out infinite;
-}
-
-@keyframes successGlow {
-  0%,
-  100% {
-    opacity: 0.5;
-  }
-  50% {
-    opacity: 0.9;
-  }
+  opacity: 0.7;
 }
 
 .success-check {
@@ -3473,7 +3455,7 @@ html[data-theme='light'] .hr-rail {
 
 @keyframes sdCard {
   from {
-    transform: translateY(30px) scale(0.92);
+    transform: translateY(14px) scale(0.97);
     opacity: 0;
   }
   to {
