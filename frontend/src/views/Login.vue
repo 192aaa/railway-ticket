@@ -71,11 +71,6 @@
         <div class="auth-links">
           <router-link to="/register" class="link">没有账号？立即注册 →</router-link>
         </div>
-
-        <div v-if="isDev" class="test-hint">
-          <el-icon><InfoFilled /></el-icon>
-          测试账号: admin / 123456
-        </div>
       </div>
     </div>
   </div>
@@ -84,14 +79,12 @@
 <script setup>
 import { ref, reactive } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
-import { User, Lock, InfoFilled } from '@element-plus/icons-vue'
+import { User, Lock } from '@element-plus/icons-vue'
 import { useUserStore } from '../stores/user'
 
 const router = useRouter()
 const route = useRoute()
 const userStore = useUserStore()
-// 仅开发环境展示内置测试账号；生产库没有 admin 账号，避免误导
-const isDev = import.meta.env.DEV
 const formRef = ref()
 const loading = ref(false)
 
